@@ -1,0 +1,28 @@
+/* ══════════════════════════════════════════
+   LOGO SPIN — NODE Brand v2.0
+   Rotación continua suave del símbolo.
+   Motion tokens: linear para spin uniforme.
+   Pausa al hover para UX consciente.
+══════════════════════════════════════════ */
+@keyframes node-spin {
+  from { transform: rotate(0deg) }
+  to   { transform: rotate(360deg) }
+}
+
+.logo-spin {
+  animation: node-spin 9s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Pausa al hacer hover sobre el logo completo — UX intencional */
+.nav-logo:hover .logo-spin {
+  animation-play-state: paused;
+}
+
+/* Respeto a preferencias de movimiento reducido — WCAG 2.1 */
+@media (prefers-reduced-motion: reduce) {
+  .logo-spin {
+    animation: none;
+  }
+}

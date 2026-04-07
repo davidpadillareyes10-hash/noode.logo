@@ -1,0 +1,2679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="stylesheet" href="estilos.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NODE Soluciones Tecnológicas | Sitio oficial</title>
+<meta name="description" content="Sitio oficial de NODE. Soluciones tecnológicas, cotizadores, facturación CFDI, automatizaciones y soporte para negocios en México.">
+<meta property="og:title" content="NODE — Sitio oficial">
+<meta property="og:description" content="Soluciones tecnológicas, automatización, cotizadores, facturación y operación digital para negocios en México.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,'Noto Sans','Helvetica Neue',sans-serif;background:#FFFFFF;color:#1E2D40;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ══════════════════════════════════════════
+   DESIGN TOKENS — v2.0 LIGHT-FIRST
+══════════════════════════════════════════ */
+:root{
+  /* Brand */
+  --white:       #FFFFFF;
+  --indigo:      #4338CA;
+  --indigo-hover:#4F46E5;
+  --indigo-active:#3730A3;
+  --teal:        #0D9488;
+  --electric:    #06EDD8;
+  --ink:         #1E2D40;
+  --midnight:    #0D1225;
+
+  /* Indigo scale */
+  --indigo-25:  #FAFAFF;
+  --indigo-50:  #EEF2FF;
+  --indigo-100: #E0E7FF;
+  --indigo-200: #C7D2FE;
+  --indigo-300: #A5B4FC;
+  --indigo-600: #4F46E5;
+  --indigo-800: #3730A3;
+  --indigo-900: #312E81;
+
+  /* Teal scale */
+  --teal-25:  #F0FDFB;
+  --teal-50:  #CCFBF1;
+  --teal-100: #99F6E4;
+  --teal-200: #5EEAD4;
+  --teal-700: #0F766E;
+  --teal-900: #134E4A;
+
+  /* Neutral scale */
+  --neutral-0:   #FFFFFF;
+  --neutral-25:  #FAFAFC;
+  --neutral-50:  #F8F9FB;
+  --neutral-100: #F1F3F7;
+  --neutral-200: #E4E8F0;
+  --neutral-300: #CBD5E1;
+  --neutral-400: #94A3B8;
+  --neutral-500: #64748B;
+  --neutral-600: #475569;
+  --neutral-700: #334155;
+  --neutral-900: #1E2D40;
+
+  /* Surfaces — light-first */
+  --surface-page:    #FFFFFF;
+  --surface-subtle:  #F8F9FB;
+  --surface-elevated:#FFFFFF;
+  --surface-sunken:  #F1F3F7;
+  --surface-accent:  #EEF2FF;   /* indigo-50 */
+  --surface-success: #F0FDFB;   /* teal-25 */
+  --surface-dark:    #0D1225;   /* SOLO footer + hero */
+
+  /* Borders */
+  --border-default: #E4E8F0;
+  --border-strong:  #CBD5E1;
+  --border-accent:  #C7D2FE;
+  --border-success: #99F6E4;
+
+  /* Text */
+  --text-primary:   #1E2D40;
+  --text-secondary: #475569;
+  --text-tertiary:  #64748B;
+  --text-disabled:  #94A3B8;
+  --text-inverse:   #FFFFFF;
+  --text-accent:    #4338CA;
+  --text-success:   #0F766E;
+
+  /* Actions */
+  --action-primary:        #4338CA;
+  --action-primary-hover:  #4F46E5;
+  --action-primary-active: #3730A3;
+  --action-primary-subtle: #EEF2FF;
+
+  /* Gradients v2 */
+  --gradient-text-hero:    linear-gradient(90deg,#4338CA 0%,#0D9488 100%);
+  --gradient-surface:      linear-gradient(135deg,#EEF2FF 0%,#F0FDFB 100%);
+  --gradient-button-hover: linear-gradient(135deg,#4F46E5 0%,#4338CA 100%);
+  --gradient-brand-full:   linear-gradient(135deg,#4338CA 0%,#0D9488 60%,#06EDD8 100%);
+  --gradient-dark-footer:  linear-gradient(135deg,#0D1225 0%,#1A2542 50%,#0D2E2A 100%);
+
+  /* Shadows — double-layer optimised for light mode */
+  --shadow-xs:    0 1px 2px rgba(30,45,64,.04),0 0 0 1px rgba(30,45,64,.04);
+  --shadow-sm:    0 1px 4px rgba(30,45,64,.06),0 0 0 1px rgba(30,45,64,.06);
+  --shadow-base:  0 4px 12px rgba(30,45,64,.08),0 1px 3px rgba(30,45,64,.06);
+  --shadow-md:    0 8px 24px rgba(30,45,64,.10),0 2px 6px rgba(30,45,64,.06);
+  --shadow-lg:    0 16px 40px rgba(30,45,64,.12),0 4px 12px rgba(30,45,64,.06);
+  --shadow-xl:    0 24px 64px rgba(30,45,64,.14),0 8px 24px rgba(30,45,64,.08);
+  --shadow-focus: 0 0 0 3px rgba(67,56,202,.20);
+  --shadow-accent:0 8px 24px rgba(67,56,202,.12),0 2px 6px rgba(67,56,202,.08);
+  --shadow-success:0 4px 16px rgba(13,148,136,.15);
+
+  /* Motion */
+  --ease-base:   cubic-bezier(.4,0,.2,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+  --dur-fast:100ms;--dur-base:200ms;--dur-slow:300ms;--dur-enter:400ms;
+
+  /* Border radius v2 — slightly larger */
+  --radius-sm:   6px;
+  --radius-base: 10px;
+  --radius-md:   14px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-full: 9999px;
+}
+
+/* ── TYPOGRAPHY ── */
+.font-display{font-family:'Syne',Georgia,serif}
+.display{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,'Noto Sans','Helvetica Neue',sans-serif;font-weight:800;font-size:clamp(2.25rem,5vw,4.1rem);line-height:1.05;letter-spacing:-.02em;color:var(--text-primary)}
+.h1{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,'Noto Sans','Helvetica Neue',sans-serif;font-weight:800;font-size:clamp(1.95rem,4vw,3rem);line-height:1.12;letter-spacing:-.02em;color:var(--text-primary)}
+.h2{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,'Noto Sans','Helvetica Neue',sans-serif;font-weight:800;font-size:clamp(1.55rem,3vw,2.35rem);line-height:1.16;letter-spacing:-.02em;color:var(--text-primary)}
+.h3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(1.125rem,2vw,1.625rem);line-height:1.3;color:var(--text-primary)}
+.overline{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.6875rem;text-transform:uppercase;letter-spacing:.10em}
+
+/* Gradient text — hero only, max 1 per page */
+.gradient-text{background:var(--gradient-text-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── LAYOUT ── */
+.container{width:100%;max-width:1280px;margin:0 auto;padding:0 1.25rem}
+@media(min-width:768px){.container{padding:0 2.5rem}}
+@media(min-width:1200px){.container{padding:0 5rem}}
+
+/* ── BUTTONS v2 ── */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--action-primary);color:#fff;
+  font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9375rem;
+  padding:.75rem 1.5rem;border-radius:var(--radius-base);border:none;cursor:pointer;
+  text-decoration:none;box-shadow:0 1px 3px rgba(67,56,202,.30);
+  transition:background var(--dur-base) var(--ease-base),transform var(--dur-fast),box-shadow var(--dur-base)
+}
+.btn-primary:hover{background:var(--action-primary-hover);transform:translateY(-1px);box-shadow:0 4px 12px rgba(67,56,202,.30)}
+.btn-primary:active{background:var(--action-primary-active);transform:none}
+.btn-primary:focus-visible{outline:3px solid rgba(67,56,202,.25);outline-offset:3px}
+
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#fff;color:var(--indigo);
+  font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9375rem;
+  padding:.6875rem 1.4375rem;border-radius:var(--radius-base);border:1.5px solid var(--border-accent);
+  cursor:pointer;text-decoration:none;
+  transition:background var(--dur-base),border-color var(--dur-base),transform var(--dur-fast)
+}
+.btn-secondary:hover{background:var(--indigo-50);border-color:var(--indigo);transform:translateY(-1px)}
+.btn-secondary:active{background:var(--indigo-100)}
+
+.btn-white{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#fff;color:var(--indigo);
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.9375rem;
+  padding:.875rem 2rem;border-radius:var(--radius-base);border:none;cursor:pointer;
+  text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.12);
+  transition:transform var(--dur-fast),box-shadow var(--dur-base)
+}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.16)}
+
+/* ── REVEAL ANIMATION ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s var(--ease-base),transform .55s var(--ease-base)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-d1{transition-delay:.08s}
+.reveal-d2{transition-delay:.16s}
+.reveal-d3{transition-delay:.24s}
+.reveal-d4{transition-delay:.32s}
+.reveal-d5{transition-delay:.40s}
+/* Fallback: si JS no ejecuta, mostrar contenido */
+@media print{.reveal{opacity:1;transform:none}}
+
+/* ══════════════════════════════════════════
+   NAVBAR — LIGHT (frosted white)
+══════════════════════════════════════════ */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border-default);
+  transition:box-shadow var(--dur-base)
+}
+#navbar.scrolled{box-shadow:var(--shadow-sm)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:2rem}
+.nav-logo{display:flex;align-items:center;gap:.625rem;text-decoration:none;flex-shrink:0}
+.nav-logo-symbol{width:auto;height:42px;display:block;flex-shrink:0;object-fit:contain}
+.nav-wordmark{display:none;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,'Noto Sans','Helvetica Neue',sans-serif;font-weight:800;font-size:1.1rem;color:var(--ink);letter-spacing:.01em}
+.nav-links{display:none;align-items:center;gap:1.75rem;list-style:none}
+@media(min-width:768px){.nav-links{display:flex}}
+.nav-links a{
+  color:var(--text-tertiary);font-weight:500;font-size:.9375rem;text-decoration:none;
+  padding:.375rem .5rem;border-radius:var(--radius-sm);
+  transition:color var(--dur-fast),background var(--dur-fast)
+}
+.nav-links a:hover{color:var(--text-primary);background:var(--neutral-50)}
+.nav-links a.active-link{color:var(--indigo);font-weight:600}
+.nav-cta{display:none}
+@media(min-width:640px){.nav-cta{display:flex}}
+.nav-mobile-btn{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.5rem}
+@media(min-width:768px){.nav-mobile-btn{display:none}}
+.nav-mobile-btn span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform var(--dur-base)}
+.mobile-menu{display:none;position:fixed;inset:64px 0 0;background:#fff;z-index:199;padding:1.5rem;border-top:1px solid var(--border-default);overflow-y:auto}
+.mobile-menu.open{display:flex;flex-direction:column;gap:.5rem}
+.mobile-menu a{color:var(--text-secondary);font-weight:500;font-size:1.0625rem;text-decoration:none;padding:.875rem 0;border-bottom:1px solid var(--border-default);transition:color var(--dur-fast)}
+.mobile-menu a:hover{color:var(--indigo)}
+
+/* ══════════════════════════════════════════
+   HERO — WHITE with decorative accent spots
+══════════════════════════════════════════ */
+#hero{
+  position:relative;background:var(--surface-page);
+  padding-top:64px;min-height:100svh;
+  display:flex;align-items:center;overflow:hidden
+}
+/* Subtle decorative geometry — keeps white light-first */
+.hero-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-spot{position:absolute;border-radius:50%;filter:blur(100px)}
+.hero-spot-1{width:500px;height:500px;background:var(--indigo-50);top:-120px;right:-100px;opacity:.9}
+.hero-spot-2{width:380px;height:380px;background:var(--teal-25);bottom:-60px;left:-80px;opacity:.9}
+.hero-spot-3{width:200px;height:200px;background:var(--indigo-50);top:40%;left:20%;opacity:.6}
+.hero-grid-lines{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--border-default) 1px,transparent 1px),linear-gradient(90deg,var(--border-default) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 20%,transparent 100%);
+  opacity:.5
+}
+.hero-content{position:relative;z-index:1;padding:5rem 0 4rem;width:100%;text-align:center}
+.hero-overline{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--indigo-50);border:1px solid var(--border-accent);color:var(--indigo);
+  font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;
+  padding:.375rem 1rem;border-radius:var(--radius-full);margin-bottom:1.75rem
+}
+.hero-overline-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
+.hero-title{margin-bottom:1.5rem;max-width:860px;margin-left:auto;margin-right:auto}
+.hero-subtitle{
+  color:var(--text-secondary);font-size:clamp(1rem,2vw,1.1875rem);line-height:1.7;
+  max-width:580px;margin:0 auto 2.5rem;font-weight:400
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.875rem;justify-content:center;margin-bottom:3rem}
+.hero-proof{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.25rem}
+.proof-pill{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--neutral-50);border:1px solid var(--border-default);
+  color:var(--text-secondary);font-size:.8125rem;font-weight:500;
+  padding:.375rem .875rem;border-radius:var(--radius-full)
+}
+.proof-pill svg{color:var(--teal);flex-shrink:0}
+.hero-scroll-hint{
+  position:absolute;bottom:1.75rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.375rem;
+  color:var(--text-disabled);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;
+  animation:scrollBounce 2.5s ease-in-out infinite
+}
+@keyframes scrollBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(5px)}}
+.hero-scroll-hint svg{width:18px;height:18px}
+
+/* ══════════════════════════════════════════
+   STATS BAR — neutral-50 with top/bottom border
+══════════════════════════════════════════ */
+#stats{
+  background:var(--neutral-50);
+  border-top:1px solid var(--border-default);
+  border-bottom:1px solid var(--border-default)
+}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+.stat-item{
+  padding:1.75rem 1.25rem;text-align:center;
+  border-right:1px solid var(--border-default);
+  transition:background var(--dur-base);position:relative;overflow:hidden
+}
+.stat-item:last-child{border-right:none}
+.stat-item:hover{background:var(--surface-page)}
+.stat-num{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:clamp(1.625rem,3vw,2.25rem);color:var(--indigo);
+  line-height:1;margin-bottom:.3rem
+}
+.stat-label{color:var(--text-tertiary);font-size:.8rem;font-weight:500;line-height:1.45}
+.stat-bar{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--gradient-text-hero);transition:width var(--dur-slow) var(--ease-base)}
+.stat-item:hover .stat-bar{width:100%}
+@media(max-width:639px){.stat-item:nth-child(2){border-right:none}.stat-item:nth-child(3),.stat-item:nth-child(4){border-top:1px solid var(--border-default)}}
+
+/* ══════════════════════════════════════════
+   PROBLEMA → SOLUCIÓN — white
+══════════════════════════════════════════ */
+#problema{padding:5rem 0;background:var(--surface-page)}
+.section-label{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--indigo-50);color:var(--indigo);
+  font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;
+  padding:.3125rem .875rem;border-radius:var(--radius-full);margin-bottom:1rem
+}
+.section-label.teal{background:var(--teal-50);color:var(--teal-700)}
+.section-header{text-align:center;margin-bottom:3rem}
+.section-header .h2{margin-bottom:.875rem}
+.section-header p{color:var(--text-secondary);max-width:520px;margin:0 auto;font-size:1rem;line-height:1.7}
+.problem-grid{display:grid;grid-template-columns:1fr;gap:1.5rem}
+@media(min-width:768px){.problem-grid{grid-template-columns:1fr 1fr;gap:2rem;align-items:start}}
+.problem-card{border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-base)}
+.problem-card-head{padding:1.125rem 1.5rem;display:flex;align-items:center;gap:.75rem;font-weight:700;font-size:.9375rem}
+.card-head-before{background:#FEE2E2;color:#B91C1C}
+.card-head-after{background:var(--indigo-50);color:var(--indigo)}
+.problem-card-body{background:var(--surface-page);padding:1.125rem 1.5rem;display:flex;flex-direction:column;gap:.875rem}
+.prob-row{display:flex;align-items:flex-start;gap:.75rem;font-size:.9375rem;line-height:1.55;color:var(--text-secondary)}
+.prob-icon{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.125rem;font-size:.625rem;font-weight:700}
+.icon-no{background:#FEE2E2;color:#B91C1C}
+.icon-yes{background:var(--teal-50);color:var(--teal-700)}
+
+/* ══════════════════════════════════════════
+   PROCESO — surface-accent (indigo-50) gradient
+══════════════════════════════════════════ */
+#proceso{padding:5rem 0;background:var(--gradient-surface)}
+.pasos-grid{display:grid;grid-template-columns:1fr;gap:1.5rem}
+@media(min-width:768px){.pasos-grid{grid-template-columns:repeat(3,1fr)}}
+.paso-card{
+  background:var(--surface-page);border:1px solid var(--border-default);
+  border-radius:var(--radius-md);padding:2rem;
+  box-shadow:var(--shadow-sm);
+  transition:border-color var(--dur-base),box-shadow var(--dur-slow),transform var(--dur-slow) var(--ease-spring)
+}
+.paso-card:hover{border-color:var(--border-accent);box-shadow:var(--shadow-accent);transform:translateY(-3px)}
+.paso-num{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,'Noto Sans','Helvetica Neue',sans-serif;font-weight:900;font-size:clamp(3.2rem,5vw,4.4rem);line-height:.92;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:rgba(67,56,202,.16);margin-bottom:1rem;display:block}
+.paso-icon-wrap{width:46px;height:46px;border-radius:var(--radius-base);background:var(--indigo-50);display:flex;align-items:center;justify-content:center;margin-bottom:1.125rem}
+.paso-icon-wrap svg{width:22px;height:22px;color:var(--indigo)}
+.paso-title{font-weight:700;font-size:1.0625rem;color:var(--text-primary);margin-bottom:.5rem}
+.paso-desc{font-size:.9375rem;color:var(--text-secondary);line-height:1.65}
+
+/* ══════════════════════════════════════════
+   FEATURES — white
+══════════════════════════════════════════ */
+#features{padding:5rem 0;background:var(--surface-page)}
+.features-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-top:3rem}
+@media(min-width:640px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.features-grid{grid-template-columns:repeat(3,1fr)}}
+.feat-card{
+  background:var(--surface-page);border:1px solid var(--border-default);
+  border-radius:var(--radius-md);padding:1.75rem;
+  box-shadow:var(--shadow-xs);
+  transition:border-color var(--dur-base),box-shadow var(--dur-slow),transform var(--dur-slow) var(--ease-spring)
+}
+.feat-card:hover{border-color:var(--border-accent);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.feat-card.top-feat{border-top:3px solid var(--indigo)}
+.feat-icon{width:46px;height:46px;border-radius:var(--radius-base);background:var(--indigo-50);display:flex;align-items:center;justify-content:center;margin-bottom:1.125rem}
+.feat-icon svg{width:22px;height:22px;color:var(--indigo)}
+.feat-icon.teal{background:var(--teal-50)}
+.feat-icon.teal svg{color:var(--teal-700)}
+.feat-title{font-weight:700;font-size:1rem;color:var(--text-primary);margin-bottom:.5rem}
+.feat-desc{font-size:.9375rem;color:var(--text-secondary);line-height:1.65}
+.feat-badge{display:inline-flex;align-items:center;margin-top:.875rem;background:var(--teal-50);color:var(--teal-700);font-size:.75rem;font-weight:600;padding:.1875rem .625rem;border-radius:var(--radius-full)}
+
+/* ══════════════════════════════════════════
+   PRICING — neutral-50 sections
+══════════════════════════════════════════ */
+#productos{padding:5rem 0;background:var(--neutral-50)}
+.tab-bar{display:flex;flex-wrap:wrap;gap:.375rem;justify-content:center;margin-bottom:2.75rem;padding:.375rem;background:var(--surface-page);border-radius:var(--radius-base);border:1px solid var(--border-default);width:fit-content;margin-left:auto;margin-right:auto;box-shadow:var(--shadow-xs)}
+.tab-btn{padding:.5625rem 1.1875rem;border-radius:7px;border:none;background:transparent;color:var(--text-tertiary);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.875rem;cursor:pointer;transition:background var(--dur-base),color var(--dur-base),box-shadow var(--dur-base)}
+.tab-btn.active{background:var(--surface-page);color:var(--ink);box-shadow:var(--shadow-sm);border:1px solid var(--border-default)}
+.pricing-grid{display:grid;grid-template-columns:1fr;gap:1.25rem}
+@media(min-width:640px){.pricing-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.pricing-grid{grid-template-columns:repeat(3,1fr)}}
+.price-card{
+  background:var(--surface-page);border:1px solid var(--border-default);
+  border-radius:var(--radius-md);padding:1.75rem;position:relative;
+  box-shadow:var(--shadow-sm);
+  transition:border-color var(--dur-base),box-shadow var(--dur-slow),transform var(--dur-slow) var(--ease-spring)
+}
+.price-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.price-card.highlighted{border:2px solid var(--indigo);background:var(--indigo-50)}
+.price-badge{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--gradient-brand-full);color:#fff;font-size:.75rem;font-weight:700;
+  padding:.25rem .875rem;border-radius:var(--radius-full);white-space:nowrap;letter-spacing:.04em
+}
+.price-name{font-weight:700;font-size:1.0625rem;color:var(--text-primary);margin-bottom:.375rem}
+.price-desc{color:var(--text-tertiary);font-size:.875rem;margin-bottom:1.125rem;line-height:1.55}
+.price-amount{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.9375rem;color:var(--text-primary);line-height:1;margin-bottom:.25rem}
+.price-amount sup{font-size:1rem;font-weight:400;color:var(--text-tertiary)}
+.price-delivery{display:flex;align-items:center;gap:.375rem;color:var(--teal-700);font-size:.8125rem;font-weight:600;margin-bottom:1.125rem}
+.price-divider{border:none;border-top:1px solid var(--border-default);margin:1.125rem 0}
+.price-features{display:flex;flex-direction:column;gap:.5625rem;margin-bottom:1.5rem}
+.pf-row{display:flex;align-items:flex-start;gap:.5625rem;font-size:.9rem;color:var(--text-secondary);line-height:1.5}
+.pf-check{width:18px;height:18px;border-radius:50%;background:var(--teal-50);color:var(--teal-700);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.125rem;font-size:.5625rem;font-weight:700}
+.btn-card-main{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.6875rem;border-radius:var(--radius-base);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9375rem;cursor:pointer;text-decoration:none;transition:all var(--dur-base) var(--ease-base);text-align:center}
+.btn-cm-filled{background:var(--action-primary);color:#fff;border:none;box-shadow:0 1px 3px rgba(67,56,202,.3)}
+.btn-cm-filled:hover{background:var(--action-primary-hover);transform:translateY(-1px);box-shadow:0 4px 12px rgba(67,56,202,.30)}
+.btn-cm-outline{background:transparent;color:var(--indigo);border:1.5px solid var(--border-accent)}
+.btn-cm-outline:hover{background:var(--indigo-50);border-color:var(--indigo)}
+.saving-tag{display:inline-flex;align-items:center;background:#FEF3C7;color:#92400E;font-size:.75rem;font-weight:700;padding:.1875rem .625rem;border-radius:var(--radius-full);margin-bottom:.5rem}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+
+
+/* ── VIDEO DE GRÁFICAS / SHOWCASE ── */
+#showcase-video{padding:5rem 0;background:var(--surface-page)}
+.showcase-shell{margin-top:2.5rem}
+.showcase-video{
+  position:relative;overflow:hidden;border-radius:24px;min-height:420px;
+  border:1px solid var(--border-default);box-shadow:var(--shadow-lg);background:#0f172a;
+}
+.showcase-video__media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.showcase-video__overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(15,23,42,.38))}
+.showcase-video__badge{
+  position:absolute;top:18px;left:18px;z-index:2;
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.72);color:var(--text-primary);
+  padding:.55rem .95rem;border-radius:999px;font-size:.82rem;font-weight:700;
+  box-shadow:var(--shadow-sm)
+}
+.showcase-video__content{position:relative;z-index:2;display:flex;align-items:flex-end;min-height:420px;padding:2rem}
+.showcase-video__card{
+  max-width:540px;background:rgba(255,255,255,.90);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.8);border-radius:20px;padding:1.2rem 1.25rem;box-shadow:var(--shadow-md)
+}
+.showcase-video__card h3{margin:0 0 .5rem;font-size:1.3rem;line-height:1.15;color:var(--text-primary)}
+.showcase-video__card p{margin:0;color:var(--text-secondary);line-height:1.65;font-size:.96rem}
+@media(max-width:768px){
+  .showcase-video,.showcase-video__content{min-height:340px}
+  .showcase-video__card{max-width:none}
+}
+
+/* ══════════════════════════════════════════
+   TESTIMONIOS — white with indigo-50 quote
+══════════════════════════════════════════ */
+#testimonios{padding:5rem 0;background:var(--surface-page)}
+.testi-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-top:3rem}
+@media(min-width:640px){.testi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.testi-grid{grid-template-columns:repeat(3,1fr)}}
+.testi-card{
+  background:var(--surface-page);border:1px solid var(--border-default);
+  border-radius:var(--radius-md);padding:1.75rem;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow var(--dur-base),transform var(--dur-slow) var(--ease-spring)
+}
+.testi-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.testi-stars{color:#F59E0B;font-size:.9375rem;letter-spacing:.1em;margin-bottom:1rem}
+.testi-quote{
+  color:var(--text-secondary);font-size:.9375rem;line-height:1.75;
+  font-style:italic;margin-bottom:1.25rem;
+  padding:.875rem 1rem;background:var(--indigo-50);
+  border-left:3px solid var(--indigo);border-radius:0 var(--radius-sm) var(--radius-sm) 0
+}
+.testi-author{display:flex;align-items:center;gap:.75rem}
+.testi-av{width:40px;height:40px;border-radius:50%;background:var(--gradient-text-hero);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.875rem;flex-shrink:0}
+.testi-name{font-weight:700;font-size:.9375rem;color:var(--text-primary)}
+.testi-role{color:var(--text-tertiary);font-size:.8125rem}
+
+/* ══════════════════════════════════════════
+   COMPARATIVA — white
+══════════════════════════════════════════ */
+#comparativa{padding:5rem 0;background:var(--neutral-50)}
+.table-wrap{overflow-x:auto;margin-top:3rem;border-radius:var(--radius-md);border:1px solid var(--border-default);box-shadow:var(--shadow-base)}
+.cmp-table{width:100%;border-collapse:collapse;min-width:580px}
+.cmp-table th{padding:.9375rem 1.25rem;font-weight:700;font-size:.8125rem;color:var(--text-tertiary);text-align:left;background:var(--neutral-50);border-bottom:1px solid var(--border-default);white-space:nowrap}
+.cmp-table th.hl{background:var(--indigo-50);color:var(--indigo)}
+.cmp-table td{padding:.8125rem 1.25rem;font-size:.875rem;color:var(--text-secondary);border-bottom:1px solid var(--neutral-100)}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table tr:hover td{background:var(--neutral-50)}
+.cmp-table td.hl{background:var(--indigo-50);color:var(--text-primary);font-weight:600}
+.c-yes{color:var(--teal-700);font-weight:700}
+.c-no{color:var(--neutral-400)}
+.c-mid{color:#B45309;font-weight:600}
+
+/* ══════════════════════════════════════════
+   FAQ — surface-accent (indigo-50)
+══════════════════════════════════════════ */
+#faq{padding:5rem 0;background:var(--surface-accent)}
+.faq-wrap{max-width:780px;margin:3rem auto 0;display:flex;flex-direction:column;gap:.75rem}
+.faq-item{background:var(--surface-page);border:1px solid var(--border-default);border-radius:var(--radius-base);overflow:hidden;transition:border-color var(--dur-base),box-shadow var(--dur-base)}
+.faq-item.open{border-color:var(--border-accent);box-shadow:var(--shadow-accent)}
+.faq-trigger{
+  width:100%;background:none;border:none;padding:1.1875rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  cursor:pointer;text-align:left;
+  font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9375rem;color:var(--text-primary);
+  transition:color var(--dur-fast)
+}
+.faq-trigger:hover{color:var(--indigo)}
+.faq-chevron{width:18px;height:18px;color:var(--neutral-400);flex-shrink:0;transition:transform var(--dur-base) var(--ease-base)}
+.faq-item.open .faq-chevron{transform:rotate(180deg);color:var(--indigo)}
+.faq-body{max-height:0;overflow:hidden;transition:max-height var(--dur-slow) var(--ease-base)}
+.faq-body-inner{padding:0 1.5rem 1.1875rem;color:var(--text-secondary);font-size:.9375rem;line-height:1.75}
+.faq-item.open .faq-body{max-height:280px}
+
+/* ══════════════════════════════════════════
+   CTA FINAL — indigo-50 gradient or brand full
+══════════════════════════════════════════ */
+#cta-final{padding:6rem 0;background:var(--gradient-surface);position:relative;overflow:hidden;text-align:center}
+/* subtle decorative ring */
+.cta-ring{position:absolute;border-radius:50%;border:1px solid var(--border-accent);pointer-events:none}
+.cta-ring-1{width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.5}
+.cta-ring-2{width:750px;height:750px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.25}
+.cta-inner-content{position:relative;z-index:1}
+#cta-final .overline{color:var(--indigo);margin-bottom:1rem}
+#cta-final .display{color:var(--text-primary);margin-bottom:1rem}
+#cta-final .display .gradient-text{background:var(--gradient-text-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#cta-final p{color:var(--text-secondary);font-size:1.0625rem;line-height:1.7;max-width:520px;margin:0 auto 2.5rem}
+.cta-actions{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.cta-note{margin-top:1.75rem;color:var(--text-tertiary);font-size:.875rem;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.cta-note svg{color:var(--teal)}
+
+/* ══════════════════════════════════════════
+   FOOTER — NODE MEDIANOCHE (solo aquí)
+══════════════════════════════════════════ */
+#footer{background:var(--gradient-dark-footer);border-top:1px solid rgba(255,255,255,.06);padding:3.5rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:2.5rem;margin-bottom:3rem}
+@media(min-width:640px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.footer-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+.footer-brand .logo-wrap{display:inline-flex;align-items:center;gap:.625rem;text-decoration:none;margin-bottom:1rem}
+.footer-brand .logo-wrap .nav-wordmark{color:#fff}
+.footer-tagline{color:rgba(255,255,255,.4);font-size:.875rem;line-height:1.65;max-width:240px}
+.footer-col-ttl{color:rgba(255,255,255,.7);font-weight:700;font-size:.875rem;margin-bottom:1rem}
+.footer-links{display:flex;flex-direction:column;gap:.5625rem;list-style:none}
+.footer-links a{color:rgba(255,255,255,.4);font-size:.875rem;text-decoration:none;transition:color var(--dur-fast)}
+.footer-links a:hover{color:rgba(255,255,255,.8)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.footer-copy{color:rgba(255,255,255,.3);font-size:.8125rem}
+.footer-made{display:flex;align-items:center;gap:.5rem;color:rgba(255,255,255,.25);font-size:.8125rem}
+/* Electric glow only in dark footer */
+.electric-dot{width:6px;height:6px;border-radius:50%;background:var(--electric);box-shadow:0 0 8px var(--electric)}
+
+/* ══════════════════════════════════════════
+   WHATSAPP FLOAT
+══════════════════════════════════════════ */
+.wa-float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:300;display:flex;align-items:center;gap:.75rem;text-decoration:none;animation:waIn .6s var(--ease-spring) .8s both}
+@keyframes waIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.wa-btn{width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.35);transition:transform var(--dur-base) var(--ease-spring),box-shadow var(--dur-base)}
+.wa-btn:hover{transform:scale(1.1);box-shadow:0 8px 24px rgba(37,211,102,.45)}
+.wa-btn svg{width:27px;height:27px;fill:#fff}
+.wa-tip{background:var(--ink);color:#fff;font-size:.8125rem;font-weight:600;padding:.5rem .875rem;border-radius:var(--radius-base);white-space:nowrap;opacity:0;transform:translateX(8px);transition:opacity var(--dur-base),transform var(--dur-base);pointer-events:none;box-shadow:var(--shadow-md)}
+.wa-float:hover .wa-tip{opacity:1;transform:translateX(0)}
+
+.hero-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-video-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.84));z-index:0}
+.hero-deco,.container[style*="z-index:1"],.hero-scroll-hint{z-index:1}
+.video-band{position:relative;padding:5rem 0;overflow:hidden;background:#0D1225}
+.video-band__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
+.video-band__overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,18,37,.78),rgba(67,56,202,.55))}
+.video-band__content{position:relative;z-index:1;text-align:center;color:#fff}
+.video-band__content .section-label{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.14)}
+.video-band__content .h2,.video-band__content p{color:#fff}
+/* ══════════════════════════════════════════
+   NOD — CHATBOT IA DE NODE v2.0
+══════════════════════════════════════════ */
+/* Bubble / FAB */
+.nod-fab{position:fixed;left:1.5rem;bottom:1.5rem;z-index:301;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
+.nod-trigger{width:58px;height:58px;border:none;border-radius:50%;background:#4338CA;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(67,56,202,.40);cursor:pointer;position:relative;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease;flex-shrink:0}
+.nod-trigger:hover{transform:scale(1.08);box-shadow:0 12px 32px rgba(67,56,202,.50)}
+.nod-trigger svg{width:26px;height:26px;flex-shrink:0}
+.nod-trigger .nod-notif{position:absolute;top:3px;right:3px;width:11px;height:11px;background:#10B981;border-radius:50%;border:2px solid #fff;animation:nodPulse 2.4s infinite}
+@keyframes nodPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.2)}}
+.nod-tooltip{background:#0D1225;color:#fff;font-size:.8rem;font-weight:600;padding:.45rem .875rem;border-radius:10px;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.nod-fab:hover .nod-tooltip{opacity:1;transform:translateY(0)}
+/* Window */
+.nod-window{position:fixed;left:1.5rem;bottom:5.8rem;width:380px;max-width:calc(100vw - 2rem);background:#fff;border:1px solid #E4E8F0;border-radius:20px;box-shadow:0 24px 64px rgba(30,45,64,.14),0 8px 24px rgba(30,45,64,.08);z-index:302;overflow:hidden;display:flex;flex-direction:column;transform:scale(.92) translateY(16px);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .25s ease;max-height:85vh}
+.nod-window.open{transform:scale(1) translateY(0);opacity:1;pointer-events:auto}
+/* Header */
+.nod-header{padding:.875rem 1rem;background:#4338CA;color:#fff;display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+.nod-avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;flex-shrink:0;border:2px solid rgba(255,255,255,.25)}
+.nod-header-info{flex:1;min-width:0}
+.nod-header-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9rem;line-height:1}
+.nod-header-status{font-size:.74rem;opacity:.85;margin-top:.2rem;display:flex;align-items:center;gap:.35rem}
+.nod-status-dot{width:7px;height:7px;border-radius:50%;background:#06EDD8;flex-shrink:0}
+.nod-close{background:rgba(255,255,255,.15);border:none;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;line-height:1;transition:background .15s;flex-shrink:0}
+.nod-close:hover{background:rgba(255,255,255,.25)}
+/* Messages area */
+.nod-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem;scroll-behavior:smooth;min-height:200px}
+.nod-messages::-webkit-scrollbar{width:4px}
+.nod-messages::-webkit-scrollbar-thumb{background:#C7D2FE;border-radius:2px}
+/* Bubbles */
+.nod-bubble{display:flex;gap:.5rem;align-items:flex-end;max-width:100%}
+.nod-bubble.bot{align-self:flex-start}
+.nod-bubble.user{align-self:flex-end;flex-direction:row-reverse}
+.nod-bubble-icon{width:26px;height:26px;border-radius:50%;background:#EEF2FF;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#4338CA;flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.nod-msg{padding:.7rem .9rem;border-radius:14px;font-size:.875rem;line-height:1.55;max-width:260px;word-break:break-word}
+.nod-bubble.bot .nod-msg{background:#EEF2FF;color:#1E2D40;border-radius:14px 14px 14px 4px}
+.nod-bubble.user .nod-msg{background:#4338CA;color:#fff;border-radius:14px 14px 4px 14px}
+/* Typing indicator */
+.nod-typing{display:flex;gap:.28rem;align-items:center;padding:.65rem .9rem;background:#EEF2FF;border-radius:14px 14px 14px 4px;width:fit-content}
+.nod-typing span{width:7px;height:7px;border-radius:50%;background:#4338CA;opacity:.4;animation:nodDot 1.3s infinite}
+.nod-typing span:nth-child(2){animation-delay:.2s}
+.nod-typing span:nth-child(3){animation-delay:.4s}
+@keyframes nodDot{0%,80%,100%{opacity:.4;transform:scale(1)}40%{opacity:1;transform:scale(1.3)}}
+/* Quick reply buttons */
+.nod-quick{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.25rem}
+.nod-qbtn{background:#fff;border:1.5px solid #C7D2FE;color:#4338CA;border-radius:20px;padding:.42rem .85rem;font-size:.8rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,transform .12s;font-family:'Space Grotesk',sans-serif;white-space:nowrap}
+.nod-qbtn:hover{background:#EEF2FF;border-color:#4338CA;transform:translateY(-1px)}
+.nod-qbtn:active{transform:scale(.97)}
+/* Input area */
+.nod-input-area{padding:.75rem;border-top:1px solid #E4E8F0;display:flex;gap:.5rem;align-items:flex-end;flex-shrink:0}
+.nod-input{flex:1;border:1.5px solid #E4E8F0;border-radius:12px;padding:.6rem .875rem;font-size:.875rem;font-family:'Space Grotesk',sans-serif;color:#1E2D40;resize:none;outline:none;transition:border-color .15s,box-shadow .15s;background:#fff;max-height:100px;overflow-y:auto;line-height:1.4}
+.nod-input:focus{border-color:#4338CA;box-shadow:0 0 0 3px rgba(67,56,202,.15)}
+.nod-input::placeholder{color:#94A3B8}
+.nod-send{width:38px;height:38px;border:none;border-radius:10px;background:#4338CA;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .12s;flex-shrink:0}
+.nod-send:hover{background:#4F46E5;transform:scale(1.06)}
+.nod-send:active{transform:scale(.94)}
+.nod-send:disabled{background:#CBD5E1;cursor:not-allowed;transform:none}
+.nod-send svg{width:16px;height:16px}
+/* Footer escalada */
+.nod-escalate{padding:.6rem 1rem;border-top:1px solid #F1F3F7;text-align:center;flex-shrink:0}
+.nod-escalate a{color:#0D9488;font-size:.79rem;font-weight:600;text-decoration:none;font-family:'Space Grotesk',sans-serif}
+.nod-escalate a:hover{color:#0F766E;text-decoration:underline}
+/* Mobile */
+@media(max-width:640px){.nod-fab{left:1rem;bottom:1rem}.nod-window{left:.75rem;bottom:5.2rem;width:calc(100vw - 1.5rem);max-height:80vh}}
+@media(max-width:640px){.wa-float{right:1rem;bottom:1rem}}
+
+
+/* ══════════════════════════════════════════
+   NOSOTROS — Sección completa
+══════════════════════════════════════════ */
+#nosotros{padding:5rem 0;background:var(--surface-page)}
+
+/* Opening statement — el porqué del nombre */
+.ns-why{
+  display:grid;grid-template-columns:1fr;gap:2.5rem;margin-top:3rem;
+  align-items:center
+}
+@media(min-width:900px){.ns-why{grid-template-columns:1fr 1fr;gap:4rem}}
+.ns-why-visual{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  min-height:280px
+}
+.ns-network{width:100%;max-width:360px}
+.ns-network-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 80% at 50% 50%,var(--indigo-50) 0%,transparent 70%);
+  border-radius:50%
+}
+.ns-why-text .overline{color:var(--indigo);display:block;margin-bottom:.875rem}
+.ns-why-quote{
+  font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;
+  font-size:clamp(1.625rem,3vw,2.25rem);line-height:1.20;letter-spacing:-0.01em;
+  color:var(--text-primary);margin-bottom:1.25rem
+}
+.ns-why-quote em{font-style:normal;background:var(--gradient-text-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ns-why-body{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:400;font-size:1rem;color:var(--text-secondary);line-height:1.65;margin-bottom:1.5rem}
+.ns-why-body strong{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;color:var(--text-primary)}
+.ns-pill-row{display:flex;flex-wrap:wrap;gap:.625rem}
+.ns-pill{
+  display:inline-flex;align-items:center;gap:.375rem;
+  background:var(--indigo-50);color:var(--indigo);
+  font-family:'Space Grotesk',system-ui,sans-serif;font-size:.8125rem;font-weight:600;padding:.3125rem .875rem;
+  border-radius:var(--radius-full);border:1px solid var(--border-accent)
+}
+.ns-pill.teal{background:var(--teal-50);color:var(--teal-700);border-color:var(--border-success)}
+
+/* Misión + Visión */
+.ns-mv-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-top:2.75rem}
+@media(min-width:640px){.ns-mv-grid{grid-template-columns:1fr 1fr}}
+.ns-mv-card{
+  background:var(--surface-page);border:1px solid var(--border-default);
+  border-radius:var(--radius-md);padding:2rem;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+  transition:box-shadow var(--dur-base),transform var(--dur-slow) var(--ease-spring)
+}
+.ns-mv-card:hover{box-shadow:var(--shadow-accent);transform:translateY(-2px)}
+.ns-mv-card.mision{border-top:3px solid var(--indigo)}
+.ns-mv-card.vision{border-top:3px solid var(--teal)}
+.ns-mv-card::after{
+  content:'';position:absolute;bottom:-20px;right:-20px;
+  width:100px;height:100px;border-radius:50%;opacity:.06
+}
+.ns-mv-card.mision::after{background:var(--indigo)}
+.ns-mv-card.vision::after{background:var(--teal)}
+.ns-mv-icon{
+  width:40px;height:40px;border-radius:var(--radius-base);
+  display:flex;align-items:center;justify-content:center;margin-bottom:1rem
+}
+.ns-mv-card.mision .ns-mv-icon{background:var(--indigo-50)}
+.ns-mv-card.mision .ns-mv-icon svg{color:var(--indigo)}
+.ns-mv-card.vision .ns-mv-icon{background:var(--teal-50)}
+.ns-mv-card.vision .ns-mv-icon svg{color:var(--teal-700)}
+.ns-mv-icon svg{width:20px;height:20px}
+.ns-mv-label{font-family:'Space Grotesk',system-ui,sans-serif;font-size:.6875rem;font-weight:600;line-height:1.40;text-transform:uppercase;letter-spacing:.10em;margin-bottom:.375rem}
+.ns-mv-card.mision .ns-mv-label{color:var(--indigo)}
+.ns-mv-card.vision .ns-mv-label{color:var(--teal-700)}
+.ns-mv-text{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:400;font-size:1rem;color:var(--text-secondary);line-height:1.65}
+
+/* Valores */
+.ns-valores-grid{
+  display:grid;grid-template-columns:1fr;gap:1rem;margin-top:2.75rem
+}
+@media(min-width:640px){.ns-valores-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.ns-valores-grid{grid-template-columns:repeat(3,1fr)}}
+.valor-card{
+  display:flex;align-items:flex-start;gap:1rem;
+  background:var(--neutral-50);border:1px solid var(--border-default);
+  border-radius:var(--radius-md);padding:1.375rem 1.25rem;
+  transition:background var(--dur-base),border-color var(--dur-base),box-shadow var(--dur-slow),transform var(--dur-slow) var(--ease-spring)
+}
+.valor-card:hover{
+  background:var(--surface-page);border-color:var(--border-accent);
+  box-shadow:var(--shadow-base);transform:translateY(-2px)
+}
+.valor-icon{
+  width:40px;height:40px;border-radius:var(--radius-base);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0
+}
+.valor-icon svg{width:20px;height:20px}
+.vi-indigo{background:var(--indigo-50)}
+.vi-indigo svg{color:var(--indigo)}
+.vi-teal{background:var(--teal-50)}
+.vi-teal svg{color:var(--teal-700)}
+.valor-name{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;font-size:1.125rem;line-height:1.40;color:var(--text-primary);margin-bottom:.3rem}
+.valor-desc{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:400;font-size:1rem;color:var(--text-secondary);line-height:1.65}
+
+/* Para quién */
+.ns-quien-grid{
+  display:grid;grid-template-columns:1fr;gap:1rem;margin-top:2.75rem
+}
+@media(min-width:640px){.ns-quien-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.ns-quien-grid{grid-template-columns:repeat(4,1fr)}}
+.quien-card{
+  background:var(--surface-page);border:1px solid var(--border-default);
+  border-radius:var(--radius-md);padding:1.5rem 1.25rem;
+  text-align:center;
+  box-shadow:var(--shadow-xs);
+  transition:border-color var(--dur-base),box-shadow var(--dur-slow),transform var(--dur-slow) var(--ease-spring)
+}
+.quien-card:hover{
+  border-color:var(--border-accent);box-shadow:var(--shadow-accent);
+  transform:translateY(-3px)
+}
+.quien-emoji{
+  font-size:2rem;display:block;margin-bottom:.875rem;
+  width:56px;height:56px;border-radius:50%;background:var(--indigo-50);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto .875rem;font-size:1.5rem
+}
+.quien-title{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;font-size:1.125rem;line-height:1.40;color:var(--text-primary);margin-bottom:.5rem}
+.quien-desc{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:400;font-size:.8125rem;color:var(--text-secondary);line-height:1.50;letter-spacing:.01em}
+
+/* Diferenciadores strip */
+.ns-dif-strip{
+  display:grid;grid-template-columns:1fr;gap:1rem;margin-top:2.75rem;
+  padding:2rem;background:var(--gradient-surface);
+  border-radius:var(--radius-lg);border:1px solid var(--border-accent)
+}
+@media(min-width:640px){.ns-dif-strip{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.ns-dif-strip{grid-template-columns:repeat(4,1fr)}}
+.dif-item{
+  display:flex;align-items:flex-start;gap:.75rem;
+  padding:1rem;background:var(--surface-page);
+  border-radius:var(--radius-base);border:1px solid var(--border-default);
+  box-shadow:var(--shadow-xs)
+}
+.dif-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--gradient-text-hero);
+  flex-shrink:0;margin-top:.375rem
+}
+.dif-text{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:400;font-size:1rem;color:var(--text-secondary);line-height:1.65}
+.dif-text strong{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;font-size:1rem;color:var(--text-primary);display:block;margin-bottom:.2rem}
+
+/* Divider between sub-sections */
+.ns-divider{margin:3.5rem 0 0;border:none;border-top:1px solid var(--border-default)}
+.ns-sub-header{margin-bottom:0;margin-top:3.5rem}
+.ns-sub-header .overline{display:block;margin-bottom:.625rem}
+.ns-sub-header .h3{color:var(--text-primary)}
+
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR LIGHT ─── -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="NODE">
+        <img class="nav-logo-symbol logo-spin" src="image_no_bg.png" alt="NODE">
+        <img class="nav-logo-symbol" src="node_no_bg.png" alt="NODE">
+        <span class="nav-wordmark">NODE</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#problema">Soluciones</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#productos">Precios</a></li>
+        <li><a href="#showcase-video">Visual</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <a href="https://wa.me/5212221234567?text=Hola%2C%20quiero%20un%20diagnóstico%20gratuito" class="btn-primary nav-cta" target="_blank" rel="noopener">
+        Diagnóstico gratuito
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <button class="nav-mobile-btn" aria-label="Menú" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#problema" onclick="closeMenu()">Soluciones</a>
+  <a href="#nosotros" onclick="closeMenu()">Nosotros</a>
+  <a href="#productos" onclick="closeMenu()">Precios</a>
+  <a href="#showcase-video" onclick="closeMenu()">Visual</a>
+  <a href="#faq" onclick="closeMenu()">FAQ</a>
+  <a href="https://wa.me/5212221234567?text=Hola%2C%20quiero%20un%20diagnóstico%20gratuito" class="btn-primary" style="margin-top:.75rem;justify-content:center" target="_blank" rel="noopener">Diagnóstico gratuito →</a>
+</div>
+
+<!-- ─── HERO — BLANCO ─── -->
+<section id="hero">
+  <video class="hero-video-bg" autoplay muted loop playsinline preload="metadata"><source src="assets/hero.mp4" type="video/mp4"></video>
+  <div class="hero-video-overlay"></div>
+  <div class="hero-deco">
+    <div class="hero-spot hero-spot-1"></div>
+    <div class="hero-spot hero-spot-2"></div>
+    <div class="hero-spot hero-spot-3"></div>
+    <div class="hero-grid-lines"></div>
+  </div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="hero-content">
+      <div class="hero-overline reveal">
+        <span class="hero-overline-dot"></span>
+        Disponible hoy · Entrega garantizada en 7–14 días
+      </div>
+
+      <h1 class="display hero-title reveal reveal-d1">
+        Tu negocio<br>
+        <span class="gradient-text">listo para crecer</span>
+      </h1>
+
+      <p class="hero-subtitle reveal reveal-d2">
+        Soluciones digitales, automatización, cotizadores, dashboards y facturación para negocios en México. Proceso claro, experiencia premium y soporte real.
+      </p>
+
+      <div class="hero-actions reveal reveal-d3">
+        <a href="https://wa.me/5212221234567?text=Hola%2C%20quiero%20un%20diagnóstico%20gratuito" class="btn-primary" target="_blank" rel="noopener" style="font-size:1rem;padding:.875rem 1.875rem">
+          Agenda tu diagnóstico — es gratis
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#productos" class="btn-secondary" style="font-size:1rem;padding:.875rem 1.875rem">
+          Ver precios
+        </a>
+      </div>
+
+      <div class="hero-proof reveal reveal-d4">
+        <div class="proof-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Contrato firmado antes de iniciar
+        </div>
+        <div class="proof-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Entrega garantizada
+        </div>
+        <div class="proof-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Soporte directo profesional
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Descubre más</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+</section>
+
+<!-- ─── STATS BAR ─── -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-num">7–14</div>
+        <div class="stat-label">días de entrega<br>promedio</div>
+        <div class="stat-bar"></div>
+      </div>
+      <div class="stat-item reveal reveal-d1">
+        <div class="stat-num">$4,500</div>
+        <div class="stat-label">lo necesario<br>para comenzar</div>
+        <div class="stat-bar"></div>
+      </div>
+      <div class="stat-item reveal reveal-d2">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">mobile-first<br>y HTTPS</div>
+        <div class="stat-bar"></div>
+      </div>
+      <div class="stat-item reveal reveal-d3">
+        <div class="stat-num">7 días</div>
+        <div class="stat-label">ajustes incluidos<br>sin costo extra</div>
+        <div class="stat-bar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROBLEMA → SOLUCIÓN ─── -->
+<section id="problema">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">El problema que resolvemos</div>
+      <h2 class="h2">Tu negocio merece una vista profesional<br>desde el primer día</h2>
+      <p>Muchos negocios pierden clientes antes de la primera llamada. Con Node eso tiene solución en menos de dos semanas.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card reveal">
+        <div class="problem-card-head card-head-before">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          Antes de NODE
+        </div>
+        <div class="problem-card-body">
+          <div class="prob-row"><span class="prob-icon icon-no">✕</span>Cotizas por WhatsApp con capturas de pantalla.</div>
+          <div class="prob-row"><span class="prob-icon icon-no">✕</span>No tienes página web o está desactualizada.</div>
+          <div class="prob-row"><span class="prob-icon icon-no">✕</span>Facturas manuales o servicios de alto costo.</div>
+          <div class="prob-row"><span class="prob-icon icon-no">✕</span>Los clientes no te encuentran en Google.</div>
+          <div class="prob-row"><span class="prob-icon icon-no">✕</span>El freelancer que contrataste desapareció.</div>
+        </div>
+      </div>
+      <div class="problem-card reveal reveal-d2">
+        <div class="problem-card-head card-head-after">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Con NODE
+        </div>
+        <div class="problem-card-body">
+          <div class="prob-row"><span class="prob-icon icon-yes">✓</span>Cotizador digital que genera PDF y lo envía por WhatsApp.</div>
+          <div class="prob-row"><span class="prob-icon icon-yes">✓</span>Sitio web profesional optimizado para móvil y Google.</div>
+          <div class="prob-row"><span class="prob-icon icon-yes">✓</span>Facturador CFDI 4.0 integrado al SAT desde tu teléfono.</div>
+          <div class="prob-row"><span class="prob-icon icon-yes">✓</span>SEO básico incluido para que te encuentren primero.</div>
+          <div class="prob-row"><span class="prob-icon icon-yes">✓</span>Proceso documentado, contrato firmado, entrega garantizada.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROCESO — indigo-50 gradient ─── -->
+<section id="proceso">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Cómo funciona</div>
+      <h2 class="h2">Encuentra tu solución en 3 pasos</h2>
+      <p>Sin sorpresas. Sin excusas. Sin límites de crecimiento.</p>
+    </div>
+    <div class="pasos-grid">
+      <div class="paso-card reveal">
+        <span class="paso-num">01</span>
+        <div class="paso-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="paso-title">Diagnóstico gratuito (20 min)</div>
+        <div class="paso-desc">Reunión sin compromiso. Te escuchamos, entendemos tu negocio y al terminar tenemos tu propuesta lista. El mismo día.</div>
+      </div>
+      <div class="paso-card reveal reveal-d2">
+        <span class="paso-num">02</span>
+        <div class="paso-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div class="paso-title">Desarrollo (7–14 días)</div>
+        <div class="paso-desc">Tú nos mandas logo, colores y textos. Nosotros construimos, revisamos y ajustamos. 50% anticipo al firmar, 50% en la entrega.</div>
+      </div>
+      <div class="paso-card reveal reveal-d4">
+        <span class="paso-num">03</span>
+        <div class="paso-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <div class="paso-title">Entrega + capacitación (30 min)</div>
+        <div class="paso-desc">Videollamada de entrega. Te enseñamos cómo usar tu nuevo sistema. 7 días de ajustes sin costo. Soporte directo profesional.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES — white ─── -->
+<section id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Por qué NODE</div>
+      <h2 class="h2">Lo que nos hace diferentes</h2>
+      <p>No somos freelancers sin proceso, ni agencias sobredimensionadas. Somos el espacio intermedio donde se construye el verdadero valor para tu negocio.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card top-feat reveal">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="feat-title">Proceso documentado y contrato</div>
+        <div class="feat-desc">Brief, contrato, checklist de QA y correos de entrega. Todo escrito antes de tocar una sola línea de código.</div>
+      </div>
+      <div class="feat-card reveal reveal-d1">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="feat-title">Entrega en 7 a 14 días reales</div>
+        <div class="feat-desc">Si nos comprometemos a 7 días, entregamos en 7. No estimado. No "depende". Tiempo real con consecuencias si no cumplimos.</div>
+      </div>
+      <div class="feat-card reveal reveal-d2">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="feat-title">Precio transparente sin sorpresas</div>
+        <div class="feat-desc">Lo que ves en la propuesta es lo que pagas. Sin extras escondidos, sin costos de "mantenimiento obligatorio".</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </div>
+        <div class="feat-title">100% mobile-first</div>
+        <div class="feat-desc">El 72% del tráfico en México es desde el celular. Cada producto NODE se prueba en iPhone y Android antes de entregarse.</div>
+      </div>
+      <div class="feat-card reveal reveal-d1">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="feat-title">CFDI 4.0 · SAT</div>
+        <div class="feat-desc">Facturador con PAC autorizado. Emite, cancela y reenvía facturas timbradas ante el SAT desde tu teléfono en 30 segundos.</div>
+      </div>
+      <div class="feat-card reveal reveal-d2">
+        <div class="feat-icon teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="feat-title">Soporte real</div>
+        <div class="feat-desc">No tickets, no bots, no días de espera. Respuesta el mismo día, lunes a viernes. Tu problema es nuestro problema.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NOSOTROS ─── -->
+<section id="nosotros">
+  <div class="container">
+
+    <!-- ── ¿POR QUÉ NODE? — el origen del nombre ── -->
+    <div class="section-header reveal">
+      <div class="section-label">Nuestra historia</div>
+      <h2 class="h2">¿Por qué NODE?</h2>
+      <p>En sistemas, un nodo no es solo un punto del mapa. Es el punto que hace que todo funcione. Eso somos para tu negocio.</p>
+    </div>
+
+    <div class="ns-why">
+      <!-- Network SVG illustration -->
+      <div class="ns-why-visual reveal">
+        <div class="ns-network-bg"></div>
+        <svg class="ns-network" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Connection lines -->
+          <line x1="180" y1="140" x2="72"  y2="62"  stroke="url(#ng1)" stroke-width="1.5" stroke-dasharray="6 4" opacity=".5"/>
+          <line x1="180" y1="140" x2="288" y2="62"  stroke="url(#ng1)" stroke-width="1.5" stroke-dasharray="6 4" opacity=".5"/>
+          <line x1="180" y1="140" x2="56"  y2="200" stroke="url(#ng1)" stroke-width="1.5" stroke-dasharray="6 4" opacity=".5"/>
+          <line x1="180" y1="140" x2="304" y2="200" stroke="url(#ng1)" stroke-width="1.5" stroke-dasharray="6 4" opacity=".5"/>
+          <line x1="180" y1="140" x2="180" y2="40"  stroke="url(#ng1)" stroke-width="1.5" stroke-dasharray="6 4" opacity=".5"/>
+          <line x1="180" y1="140" x2="180" y2="255" stroke="url(#ng1)" stroke-width="1.5" stroke-dasharray="6 4" opacity=".5"/>
+          <!-- Satellite nodes -->
+          <circle cx="72"  cy="62"  r="20" fill="var(--indigo-50)" stroke="var(--border-accent)" stroke-width="1.5"/>
+          <circle cx="288" cy="62"  r="20" fill="var(--indigo-50)" stroke="var(--border-accent)" stroke-width="1.5"/>
+          <circle cx="56"  cy="200" r="20" fill="var(--teal-50)"   stroke="var(--border-success)" stroke-width="1.5"/>
+          <circle cx="304" cy="200" r="20" fill="var(--teal-50)"   stroke="var(--border-success)" stroke-width="1.5"/>
+          <circle cx="180" cy="40"  r="14" fill="var(--indigo-100)" stroke="var(--border-accent)" stroke-width="1.5"/>
+          <circle cx="180" cy="255" r="14" fill="var(--teal-50)"   stroke="var(--border-success)" stroke-width="1.5"/>
+          <!-- Icons inside satellite nodes -->
+          <!-- Web icon -->
+          <circle cx="72" cy="62" r="7" stroke="#4338CA" stroke-width="1.5" fill="none"/>
+          <line x1="72" y1="55" x2="72" y2="69" stroke="#4338CA" stroke-width="1.5"/>
+          <line x1="65" y1="62" x2="79" y2="62" stroke="#4338CA" stroke-width="1.5"/>
+          <!-- Cotizador icon -->
+          <rect x="281" y="55" width="14" height="14" rx="2" stroke="#4338CA" stroke-width="1.5" fill="none"/>
+          <line x1="284" y1="59" x2="292" y2="59" stroke="#4338CA" stroke-width="1.5"/>
+          <line x1="284" y1="62" x2="292" y2="62" stroke="#4338CA" stroke-width="1.5"/>
+          <line x1="284" y1="65" x2="289" y2="65" stroke="#4338CA" stroke-width="1.5"/>
+          <!-- POS icon -->
+          <rect x="49" y="193" width="14" height="14" rx="2" stroke="#0D9488" stroke-width="1.5" fill="none"/>
+          <line x1="56" y1="193" x2="56" y2="207" stroke="#0D9488" stroke-width="1.5"/>
+          <!-- CRM icon -->
+          <circle cx="304" cy="197" r="5" stroke="#0D9488" stroke-width="1.5" fill="none"/>
+          <circle cx="297" cy="204" r="3" stroke="#0D9488" stroke-width="1.2" fill="none"/>
+          <circle cx="311" cy="204" r="3" stroke="#0D9488" stroke-width="1.2" fill="none"/>
+          <!-- Central NODE — pulsing ring -->
+          <circle cx="180" cy="140" r="42" fill="var(--indigo-50)" stroke="var(--indigo-200)" stroke-width="1.5" opacity=".5"/>
+          <circle cx="180" cy="140" r="32" fill="url(#ncfill)" stroke="none"/>
+          <circle cx="180" cy="140" r="32" fill="none" stroke="url(#ng1)" stroke-width="2"/>
+          <!-- NODE logo symbol inside central node -->
+          <circle cx="180" cy="140" r="4.5" fill="white"/>
+          <circle cx="166" cy="130" r="3" fill="white" opacity=".8"/>
+          <circle cx="194" cy="130" r="3" fill="white" opacity=".8"/>
+          <circle cx="166" cy="150" r="3" fill="white" opacity=".8"/>
+          <circle cx="194" cy="150" r="3" fill="white" opacity=".8"/>
+          <line x1="180" y1="140" x2="166" y2="130" stroke="white" stroke-width="1.2" opacity=".6"/>
+          <line x1="180" y1="140" x2="194" y2="130" stroke="white" stroke-width="1.2" opacity=".6"/>
+          <line x1="180" y1="140" x2="166" y2="150" stroke="white" stroke-width="1.2" opacity=".6"/>
+          <line x1="180" y1="140" x2="194" y2="150" stroke="white" stroke-width="1.2" opacity=".6"/>
+          <!-- Labels -->
+          <text x="72"  y="92"  text-anchor="middle" font-family="Space Grotesk" font-size="9" fill="var(--text-tertiary)" font-weight="600">Landing</text>
+          <text x="288" y="92"  text-anchor="middle" font-family="Space Grotesk" font-size="9" fill="var(--text-tertiary)" font-weight="600">Cotizador</text>
+          <text x="56"  y="230" text-anchor="middle" font-family="Space Grotesk" font-size="9" fill="var(--text-tertiary)" font-weight="600">POS</text>
+          <text x="304" y="230" text-anchor="middle" font-family="Space Grotesk" font-size="9" fill="var(--text-tertiary)" font-weight="600">CRM</text>
+          <text x="180" y="175" text-anchor="middle" font-family="Syne" font-size="11" fill="white" font-weight="700">NODE</text>
+          <defs>
+            <linearGradient id="ng1" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#4338CA"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+            <radialGradient id="ncfill" cx="50%" cy="50%" r="50%"><stop stop-color="#4338CA"/><stop offset="1" stop-color="#0D9488"/></radialGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Why text -->
+      <div class="ns-why-text reveal reveal-d2">
+        <span class="overline" style="color:var(--indigo)">Lo que hay detrás del nombre</span>
+        <div class="ns-why-quote">
+          El nodo tecnológico que <em>conecta tu negocio</em> con la digitalización.
+        </div>
+        <p class="ns-why-body">
+          Un sistema se compone de nodos y redes. Cada nodo es un punto de conexión que, al integrarse con los demás, genera un sistema funcional y escalable.
+          <br><br>
+          <strong>NODE es ese nodo:</strong> el punto que conecta tu negocio con la digitalización, que integra tus procesos y los hace funcionar de forma coherente. No importa si estás lanzando tu primer producto o si ya tienes operación establecida y quieres escalar. NODE es el nodo que te faltaba.
+        </p>
+        <div class="ns-pill-row">
+          <span class="ns-pill">Velocidad real</span>
+          <span class="ns-pill">Precio fijo</span>
+          <span class="ns-pill teal">Contrato claro</span>
+          <span class="ns-pill teal">Sin letra chica</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MISIÓN + VISIÓN ── -->
+    <hr class="ns-divider">
+    <div class="ns-sub-header reveal">
+      <span class="overline" style="color:var(--indigo)">Quiénes somos</span>
+      <h3 class="h3" style="margin-top:.5rem">Nuestra misión y visión</h3>
+    </div>
+    <div class="ns-mv-grid">
+      <div class="ns-mv-card mision reveal">
+        <div class="ns-mv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="ns-mv-label">Misión</div>
+        <p class="ns-mv-text">Construir el software que tu negocio necesita para ejecutar su estrategia de crecimiento — con velocidad, precio transparente y proceso documentado desde el primer día.</p>
+      </div>
+      <div class="ns-mv-card vision reveal reveal-d1">
+        <div class="ns-mv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="ns-mv-label">Visión</div>
+        <p class="ns-mv-text">Ser referentes como empresa de servicios de software para impulsar el desarrollo tecnológico a nivel global — a través de la innovación y el impacto real en cada cliente.</p>
+      </div>
+    </div>
+
+    <!-- ── VALORES ── -->
+    <hr class="ns-divider">
+    <div class="ns-sub-header reveal">
+      <span class="overline" style="color:var(--indigo)">Nuestros principios</span>
+      <h3 class="h3" style="margin-top:.5rem">Los valores que definen cómo trabajamos</h3>
+    </div>
+    <div class="ns-valores-grid">
+      <div class="valor-card reveal">
+        <div class="valor-icon vi-indigo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div>
+          <div class="valor-name">Innovación</div>
+          <div class="valor-desc">Trabajamos con tecnología de vanguardia. Cada solución es relevante hoy y escalable mañana.</div>
+        </div>
+      </div>
+      <div class="valor-card reveal reveal-d1">
+        <div class="valor-icon vi-indigo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <div class="valor-name">Compromiso</div>
+          <div class="valor-desc">Cada proyecto es un acuerdo serio. Cumplimos plazos, alcances y precios sin excusas.</div>
+        </div>
+      </div>
+      <div class="valor-card reveal reveal-d2">
+        <div class="valor-icon vi-teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <div>
+          <div class="valor-name">Impacto real</div>
+          <div class="valor-desc">No vendemos software por vender. Vendemos resultados medibles en la operación de cada cliente.</div>
+        </div>
+      </div>
+      <div class="valor-card reveal">
+        <div class="valor-icon vi-teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><line x1="12" y1="14" x2="5" y2="17"/><line x1="12" y1="14" x2="19" y2="17"/></svg>
+        </div>
+        <div>
+          <div class="valor-name">Conexión</div>
+          <div class="valor-desc">Somos el nodo que conecta tu negocio con la digitalización. Cerca, disponibles, comprometidos.</div>
+        </div>
+      </div>
+      <div class="valor-card reveal reveal-d1">
+        <div class="valor-icon vi-indigo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div>
+          <div class="valor-name">Transparencia</div>
+          <div class="valor-desc">Precio fijo. Alcance fijo. Contrato claro. En NODE no existe la letra chica.</div>
+        </div>
+      </div>
+      <div class="valor-card reveal reveal-d2">
+        <div class="valor-icon vi-teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div>
+          <div class="valor-name">Escalabilidad</div>
+          <div class="valor-desc">El software que construimos hoy tiene que seguir siendo útil en la siguiente etapa del cliente.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PARA QUIÉN SOMOS ── -->
+    <hr class="ns-divider">
+    <div class="ns-sub-header reveal">
+      <span class="overline" style="color:var(--indigo)">Nuestro cliente ideal</span>
+      <h3 class="h3" style="margin-top:.5rem">Construimos soluciones para ti</h3>
+    </div>
+    <div class="ns-quien-grid">
+      <div class="quien-card reveal">
+        <div class="quien-emoji">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><line x1="12" y1="12" x2="12" y2="12"/></svg>
+        </div>
+        <div class="quien-title">Emprendedor o nuevo negocio</div>
+        <div class="quien-desc">Quieres entrar al mercado con imagen profesional sin pagar precio de agencia.</div>
+      </div>
+      <div class="quien-card reveal reveal-d1">
+        <div class="quien-emoji">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4338CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="quien-title">Empresa en digitalización</div>
+        <div class="quien-desc">Necesitas software adaptado a tus procesos reales, no al revés. Sin consultoría interminable.</div>
+      </div>
+      <div class="quien-card reveal reveal-d2">
+        <div class="quien-emoji">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <div class="quien-title">Comercio y distribución</div>
+        <div class="quien-desc">Quieres digitalizar catálogo, pedidos y punto de venta sin abandonar tu operación actual.</div>
+      </div>
+      <div class="quien-card reveal reveal-d3">
+        <div class="quien-emoji">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div class="quien-title">Prestador de servicios</div>
+        <div class="quien-desc">Necesitas cotizador, facturador y presencia web en un solo lugar. Sin tres proveedores diferentes.</div>
+      </div>
+    </div>
+
+    <!-- ── DIFERENCIADORES STRIP ── -->
+    <hr class="ns-divider">
+    <div class="ns-sub-header reveal">
+      <span class="overline" style="color:var(--indigo)">Por qué confiar en NODE</span>
+      <h3 class="h3" style="margin-top:.5rem">El único ecosistema completo para el emprendedor</h3>
+    </div>
+    <div class="ns-dif-strip reveal reveal-d1">
+      <div class="dif-item">
+        <div class="dif-dot"></div>
+        <div class="dif-text">
+          <strong>Ecosistema completo</strong>
+          Landing Page + Cotizador + Facturador CFDI + CRM + POS en un solo socio tecnológico.
+        </div>
+      </div>
+      <div class="dif-item">
+        <div class="dif-dot"></div>
+        <div class="dif-text">
+          <strong>Desde tu perspectiva real</strong>
+          Tu giro, tu cliente y tu proceso de venta están en el software desde el día uno.
+        </div>
+      </div>
+      <div class="dif-item">
+        <div class="dif-dot"></div>
+        <div class="dif-text">
+          <strong>Velocidad real garantizada</strong>
+          Entregamos en 7 a 14 días hábiles con contrato de alcance fijo. Sin sorpresas.
+        </div>
+      </div>
+      <div class="dif-item">
+        <div class="dif-dot"></div>
+        <div class="dif-text">
+          <strong>Crecemos contigo</strong>
+          Con mantenimiento mensual tu software se mantiene actualizado conforme escala tu negocio.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── PRODUCTOS / PRICING v2.0 — SKILL-14 completo ─── -->
+<style>
+/* ── CATALOG v2 EXTRAS ── */
+.cat-notice{display:flex;align-items:flex-start;gap:.75rem;background:var(--indigo-50);border:1px solid var(--border-accent);border-radius:var(--radius-base);padding:1rem 1.25rem;margin-bottom:2.5rem;font-size:.875rem;color:var(--text-secondary);line-height:1.6}
+.cat-notice svg{color:var(--indigo);flex-shrink:0;margin-top:.1rem}
+.cat-notice strong{color:var(--indigo);font-weight:700}
+
+/* Tab bar extended */
+.tab-bar-wide{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;margin-bottom:2.75rem;padding:.375rem;background:var(--surface-page);border-radius:var(--radius-base);border:1px solid var(--border-default);width:fit-content;margin-left:auto;margin-right:auto;box-shadow:var(--shadow-xs)}
+
+/* Scoring badge on cards */
+.score-badge{position:absolute;top:12px;right:12px;background:var(--gradient-brand-full);color:#fff;font-size:.6875rem;font-weight:700;padding:.2rem .6rem;border-radius:var(--radius-full);letter-spacing:.03em}
+.priority-1 .score-badge{background:var(--gradient-brand-full)}
+.priority-2 .score-badge{background:linear-gradient(135deg,#4F46E5,#0D9488)}
+
+/* NEW badge */
+.new-badge{display:inline-flex;align-items:center;gap:.25rem;background:#FEF3C7;color:#92400E;font-size:.6875rem;font-weight:700;padding:.2rem .6rem;border-radius:var(--radius-full);margin-bottom:.5rem;border:1px solid #FDE68A}
+
+/* Product grid 4-col for wide screens */
+.pricing-grid-4{display:grid;grid-template-columns:1fr;gap:1.25rem}
+@media(min-width:640px){.pricing-grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.pricing-grid-4{grid-template-columns:repeat(4,1fr)}}
+
+/* Section divider inside tab */
+.cat-section-title{display:flex;align-items:center;gap:.875rem;margin:2.5rem 0 1.25rem}
+.cat-section-title span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.8125rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-tertiary);white-space:nowrap}
+.cat-section-line{flex:1;border:none;border-top:1px solid var(--border-default)}
+
+/* Bundle includes list */
+.bundle-includes{display:flex;flex-direction:column;gap:.375rem;margin:.75rem 0 1.125rem;padding:.875rem;background:var(--indigo-50);border-radius:var(--radius-sm);border:1px solid var(--border-accent)}
+.bi-item{display:flex;align-items:center;gap:.5rem;font-size:.8375rem;font-weight:500;color:var(--text-primary)}
+.bi-dot{width:6px;height:6px;border-radius:50%;background:var(--indigo);flex-shrink:0}
+
+/* Consultoría card */
+.consulta-card{background:var(--surface-dark);border-radius:var(--radius-lg);padding:2.5rem;position:relative;overflow:hidden;margin-top:1.5rem}
+.consulta-card::before{content:'';position:absolute;inset:0;background:var(--gradient-dark-footer);opacity:.85}
+.consulta-content{position:relative;z-index:1}
+.consulta-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-top:1.5rem}
+@media(min-width:768px){.consulta-grid{grid-template-columns:repeat(3,1fr)}}
+.consulta-tier{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-md);padding:1.5rem}
+.consulta-tier-label{font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--electric);margin-bottom:.5rem}
+.consulta-tier-price{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.5rem;color:#fff;margin-bottom:.375rem}
+.consulta-tier-desc{color:rgba(255,255,255,.55);font-size:.875rem;line-height:1.6}
+
+/* Matching table */
+.match-table-wrap{overflow-x:auto;margin-top:1.75rem;border-radius:var(--radius-md);border:1px solid var(--border-default);box-shadow:var(--shadow-xs)}
+.match-table{width:100%;border-collapse:collapse;min-width:520px}
+.match-table th{padding:.75rem 1rem;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary);background:var(--neutral-50);border-bottom:1px solid var(--border-default);text-align:left;white-space:nowrap}
+.match-table td{padding:.6875rem 1rem;font-size:.875rem;color:var(--text-secondary);border-bottom:1px solid var(--neutral-100)}
+.match-table tr:last-child td{border-bottom:none}
+.match-table tr:hover td{background:var(--neutral-50)}
+.match-table .prod-tag{display:inline-flex;align-items:center;background:var(--indigo-50);color:var(--indigo);font-size:.75rem;font-weight:600;padding:.125rem .5rem;border-radius:var(--radius-sm)}
+.match-table .upsell-tag{display:inline-flex;align-items:center;background:var(--teal-50);color:var(--teal-700);font-size:.75rem;font-weight:600;padding:.125rem .5rem;border-radius:var(--radius-sm)}
+</style>
+
+<section id="productos">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Catálogo Estratégico v2.0</div>
+      <h2 class="h2">15 productos. 8 bundles. Una sola decisión.</h2>
+      <p>Desde una landing page hasta dashboards ejecutivos en tiempo real. Todos con precio transparente, proceso documentado y entrega garantizada.</p>
+    </div>
+
+    <div class="cat-notice reveal reveal-d1">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span><strong>Precios estimados</strong> — todos los precios incluyen un margen de negociación del ~15%. El precio final se define en el diagnóstico gratuito de 20 min. El CEO puede ofrecer descuento sin necesidad de autorización adicional.</span>
+    </div>
+
+    <div class="reveal reveal-d1">
+      <div class="tab-bar tab-bar-wide">
+        <button class="tab-btn active" onclick="switchTab('ind',this)">Productos</button>
+        <button class="tab-btn" onclick="switchTab('adv',this)"> Avanzados</button>
+        <button class="tab-btn" onclick="switchTab('bun',this)">Bundles </button>
+        <button class="tab-btn" onclick="switchTab('rec',this)">Recurrentes</button>  
+      </div>
+    </div>
+
+    <!-- ════ TAB: PRODUCTOS P1–P7 ════ -->
+    <div class="tab-panel active" id="tab-ind">
+
+      <div class="cat-section-title"><span>Web & Presencia digital</span><hr class="cat-section-line"></div>
+      <div class="pricing-grid">
+        <!-- P1 -->
+        <div class="price-card reveal" style="position:relative">
+          <div class="price-name">— NODE Web Básica</div>
+          <div class="price-desc">Tu negocio en internet en 7 días. Diseño 1-page mobile-first con identidad del cliente.</div>
+          <div class="price-amount">$5,700 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>5–7 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Hasta 5 secciones: Hero, Servicios, Nosotros, Contacto, CTA</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Formulario de contacto funcional</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Responsive en móvil, tablet y escritorio</div>
+            <div class="pf-row"><span class="pf-check">✓</span>SEO básico + Google Analytics 4</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Hosting 12 meses + 2 rondas de revisión</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Capacitación 30 min incluida</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P1%20Web%20Básica" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero ésta →</a>
+        </div>
+
+        <!-- P2 -->
+        <div class="price-card highlighted reveal reveal-d1" style="position:relative">
+          <div class="price-badge">⭐ Más popular</div>
+          <div class="price-name">— NODE Web Premium</div>
+          <div class="price-desc">Presencia profesional que comunica autoridad desde el primer clic. Multi-sección de alto valor visual.</div>
+          <div class="price-amount">$9,100 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>8–12 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Hasta 8 secciones diferenciadas</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Galería de portafolio: hasta 30 ítems + lightbox</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Blog/novedades: hasta 10 entradas iniciales</div>
+            <div class="pf-row"><span class="pf-check">✓</span>SEO On-Page completo + Google Search Console</div>
+            <div class="pf-row"><span class="pf-check">✓</span>WhatsApp Business flotante + 3 rondas revisión</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Capacitación 60 min + manual PDF</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P2%20Web%20Premium" class="btn-card-main btn-cm-filled" target="_blank" rel="noopener">Quiero ésta →</a>
+        </div>
+      </div>
+
+      <div class="cat-section-title" style="margin-top:2.5rem"><span>Operación y ventas</span><hr class="cat-section-line"></div>
+      <div class="pricing-grid">
+        <!-- P3 -->
+        <div class="price-card reveal" style="position:relative">
+          <div class="price-badge">⭐ Más popular</div>
+          <div class="price-name">— NODE Cotizador</div>
+          <div class="price-desc">Cotizaciones que cierran ventas — en minutos, desde cualquier dispositivo.</div>
+          <div class="price-amount">$6,400 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>6–8 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Conceptos, cantidad, precio, descuento (%) e IVA automático</div>
+            <div class="pf-row"><span class="pf-check">✓</span>PDF profesional con tu logo y colores</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Link único de descarga o vista previa pública</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Historial: Borrador / Enviada / Aprobada / Rechazada</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Catálogo interno hasta 100 productos</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Hasta 3 usuarios + dashboard de conversión</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P3%20Cotizador" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero éste →</a>
+        </div>
+
+        <!-- P4 -->
+        <div class="price-card reveal reveal-d1">
+          <div class="price-name">— NODE Catálogo</div>
+          <div class="price-desc">Tu vitrina digital que vende las 24 horas sin que tengas que estar presente.</div>
+          <div class="price-amount">$7,500 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>8–10 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Hasta 80 SKUs con nombre, descripción y precio</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Hasta 5 imágenes por producto + lightbox</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Filtros por categoría, precio y disponibilidad</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Carrito + pedido con notificación por WhatsApp</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Panel de administración para gestión de productos</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P4%20Catálogo" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero éste →</a>
+        </div>
+
+        <!-- P5 -->
+        <div class="price-card reveal reveal-d2" style="position:relative">
+          <div class="price-name">— NODE Facturador</div>
+          <div class="price-desc">Factura en segundos, cumple con el SAT — desde tu escritorio o celular.</div>
+          <div class="price-amount">$7,500 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>8–10 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>CFDI 4.0 · RESICO, PM y PF actividad empresarial</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Factura ingreso, nota de crédito, complemento pago</div>
+            <div class="pf-row"><span class="pf-check">✓</span>100 timbres incluidos · PAC autorizado</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Envío automático XML+PDF al receptor por email</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Cancelación incluida · historial exportable</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P5%20Facturador" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero éste →</a>
+        </div>
+
+        <!-- P6 -->
+        <div class="price-card reveal" style="position:relative">
+          <div class="price-name">— NODE CRM</div>
+          <div class="price-desc">Nunca pierdas un cliente por falta de seguimiento. Pipeline visual y recordatorios.</div>
+          <div class="price-amount">$9,800 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>10–14 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Pipeline Kanban: hasta 7 etapas configurables</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Historial de interacciones (llamada, WA, email, reunión)</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Recordatorios con fecha y hora programables</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Dashboard de ventas + reportes exportables</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Hasta 5 usuarios con roles diferenciados</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P6%20CRM" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero éste →</a>
+        </div>
+
+        <!-- P7 -->
+        <div class="price-card reveal reveal-d1">
+          <div class="price-name">— NODE POS</div>
+          <div class="price-desc">Controla tu caja e inventario desde el celular sin complicaciones.</div>
+          <div class="price-amount">$11,000 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>10–14 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Interfaz táctil/móvil · hasta 200 SKUs</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Control de existencias + alerta stock mínimo</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Tickets imprimibles o por WhatsApp</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Corte de caja diario por método de pago</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Modo offline básico con sincronización automática</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P7%20POS" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero éste →</a>
+        </div>
+      </div>
+    </div><!-- /tab-ind -->
+
+    <!-- ════ TAB: PRODUCTOS P8–P15 ════ -->
+    <div class="tab-panel" id="tab-adv">
+
+      <div class="cat-section-title"><span>Automatización & Inteligencia</span><hr class="cat-section-line"></div>
+      <div class="pricing-grid">
+        <!-- P8 -->
+        <div class="price-card reveal">
+          <div class="price-name">— NODE Automatiza</div>
+          <div class="price-desc">Deja que los bots hagan el trabajo repetitivo — tú cierra ventas.</div>
+          <div class="price-amount">$8,700 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>7–10 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Hasta 3 flujos de automatización construidos y probados</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Integración con Google Workspace, Sheets, Forms, WA</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Diagrama de flujo + manual de uso por automatización</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Capacitación 90 min incluida</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P8%20Automatiza" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero éste →</a>
+        </div>
+
+        <!-- P9 -->
+        <div class="price-card reveal reveal-d1">
+          <div class="price-name">— NODE Analytics</div>
+          <div class="price-desc">Datos reales para decisiones reales — en menos de 2 min de revisión diaria.</div>
+          <div class="price-amount">$9,800 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>10–14 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Dashboard con hasta 10 KPIs configurados</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Conexión a hasta 3 fuentes: Sheets, NODE, Forms</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Hasta 8 gráficas: línea, barras, pie, tablas dinámicas</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Reportes programados en PDF/Excel automáticos</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Top 10 clientes, productos más vendidos, hora pico</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P9%20Analytics" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero éste →</a>
+        </div>
+
+        <!-- P10 -->
+        <div class="price-card reveal reveal-d2" style="position:relative">
+          <div class="price-name">— NODE Asistente IA</div>
+          <div class="price-desc">Un asistente que atiende, califica y vende 24 horas sin nómina extra.</div>
+          <div class="price-amount">$9,800 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>8–12 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>IA conversacional (GPT-4o) entrenada con tu negocio</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Widget en sitio web + WhatsApp (API compatible)</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Base de conocimiento: hasta 50 FAQs/productos</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Calificación de leads + agendamiento Calendly/Google</div>
+            <div class="pf-row"><span class="pf-check">✓</span>14 días de ajuste + historial exportable</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P10%20Asistente%20IA" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero éste →</a>
+        </div>
+      </div>
+
+      <div class="cat-section-title" style="margin-top:2.5rem"><span>Infraestructura & Plataformas</span><hr class="cat-section-line"></div>
+      <div class="pricing-grid">
+        <!-- P11 -->
+        <div class="price-card reveal">
+          <div class="price-name">— NODE Seguridad & Gobernanza</div>
+          <div class="price-desc">Control total de quién accede a qué — y registro de todo lo que hacen.</div>
+          <div class="price-amount">$7,500 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>7–10 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Hasta 6 roles con permisos granulares por módulo</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Gestión de hasta 20 usuarios + MFA</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Bitácora de accesos + audit trail exportable</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Respaldo automático diario/semanal · retención 30 días</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P11%20Seguridad" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero éste →</a>
+        </div>
+
+        <!-- P12 -->
+        <div class="price-card reveal reveal-d1">
+          <div class="price-name">— NODE App</div>
+          <div class="price-desc">Tu negocio en el bolsillo de tu equipo — desde cualquier celular.</div>
+          <div class="price-amount">Desde $14,400 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>12–20 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>PWA — $14,400 · instalable sin tiendas de apps</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Nativa Android+iOS — $21,300 · publicación en stores</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Hasta 5 pantallas funcionales definidas en brief</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Modo offline + notificaciones push (hasta 3 tipos)</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P12%20App" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero ésta →</a>
+        </div>
+      </div>
+
+      <div class="cat-section-title" style="margin-top:2.5rem"><span>Nuevos productos v2.0</span><hr class="cat-section-line"></div>
+      <div class="pricing-grid">
+        <!-- P13 -->
+        <div class="price-card reveal" style="position:relative">
+          <div class="new-badge">✦ NUEVO v2.0</div>
+          <div class="price-name">— NODE Front-end Corporativo</div>
+          <div class="price-desc">Una interfaz web que eleva la percepción de tu marca al nivel de las empresas que admiras.</div>
+          <div class="price-amount">$11,000 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>10–14 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Hasta 8 pantallas/vistas con sistema de diseño NODE</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Componentes reutilizables: botones, cards, tablas, modales</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Prototipo en Figma + desarrollo React/Vue/HTML</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Integración con API existente del cliente (hasta 5 endpoints)</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Skeleton screens + empty states + estados de error</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P13%20Front-end%20Corporativo" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero éste →</a>
+        </div>
+
+        <!-- P14 -->
+        <div class="price-card highlighted reveal reveal-d1" style="position:relative">
+          <div class="price-badge">✦ NUEVO v2.0</div>
+          <div class="price-name">— NODE Portal KAM & Ventas</div>
+          <div class="price-desc">La herramienta que convierte a tu equipo de ventas en una máquina de cerrar contratos.</div>
+          <div class="price-amount">$16,700 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>14–18 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Motor de cotización con pricing progresivo por volumen</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Simulador de escenarios: compara 3 variantes en tiempo real</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Calculadora de comisiones automática por KAM</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Aprobación de propuesta con audit trail completo</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Dashboard por KAM: cuotas vs realizado + comisiones</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Hasta 10 usuarios · catálogo B2B hasta 200 ítems</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P14%20Portal%20KAM" class="btn-card-main btn-cm-filled" target="_blank" rel="noopener">Quiero éste →</a>
+        </div>
+
+        <!-- P15 -->
+        <div class="price-card reveal reveal-d2" style="position:relative">
+          <div class="new-badge">✦ NUEVO v2.0</div>
+          <div class="price-name">— NODE Dashboard Ejecutivo</div>
+          <div class="price-desc">Tu negocio en una pantalla — métricas que mueven decisiones, no solo reportes.</div>
+          <div class="price-amount">$14,400 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>12–16 días hábiles</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Hasta 15 KPIs con umbrales alerta (verde/amarillo/rojo)</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Hasta 5 fuentes · actualización cada 15 min</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Alertas por email y WhatsApp cuando una métrica cruza el umbral</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Vistas por rol: Dirección / Operaciones / Ventas</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Drill-down + historial 90 días + export a PDF/Excel</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20P15%20Dashboard%20Ejecutivo" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero éste →</a>
+        </div>
+      </div>
+
+      <!-- Consultoría PC -->
+      <div class="consulta-card reveal" style="margin-top:3rem">
+        <div class="consulta-content">
+          <span class="section-label" style="background:rgba(255,255,255,.1);color:var(--electric);border-color:rgba(255,255,255,.15)">Consultoría a la medida</span>
+          <h3 style="color:#fff;font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;margin:.875rem 0 .5rem">PC — NODE Consultoría & Desarrollo</h3>
+          <p style="color:rgba(255,255,255,.55);max-width:560px;line-height:1.7;font-size:.9375rem">Si no está en el catálogo, lo construimos contigo. Proyectos a la medida con metodología NODE: módulos S/M/L estimados, entrega por fases y anticipo 50%.</p>
+          <div class="consulta-grid">
+            <div class="consulta-tier">
+              <div class="consulta-tier-label">Diagnóstico</div>
+              <div class="consulta-tier-price">Gratis</div>
+              <div class="consulta-tier-desc">30 min. Llamada de descubrimiento para entender el problema y definir el alcance.</div>
+            </div>
+            <div class="consulta-tier">
+              <div class="consulta-tier-label">Consultoría Formal</div>
+              <div class="consulta-tier-price">$3,500 MXN</div>
+              <div class="consulta-tier-desc">Sesión 90 min + Lean Canvas del proyecto + estimación de inversión documentada.</div>
+            </div>
+            <div class="consulta-tier">
+              <div class="consulta-tier-label">Desarrollo a la medida</div>
+              <div class="consulta-tier-price">Desde $20,700 MXN</div>
+              <div class="consulta-tier-desc">Proyecto completo con proceso documentado, entrega por fases y garantía de alcance.</div>
+            </div>
+          </div>
+          <div style="margin-top:1.75rem">
+            <a href="https://wa.me/5212221234567?text=Hola%2C%20quiero%20consultoría%20a%20la%20medida" class="btn-white" target="_blank" rel="noopener">Agendar diagnóstico →</a>
+          </div>
+        </div>
+      </div>
+    </div><!-- /tab-adv -->
+
+    <!-- ════ TAB: BUNDLES B1–B8 ════ -->
+    <div class="tab-panel" id="tab-bun">
+      <div class="cat-section-title"><span>Bundles de mayor valor percibido</span><hr class="cat-section-line"></div>
+      <p style="color:var(--text-tertiary);font-size:.875rem;text-align:center;margin-bottom:2rem">Ahorro promedio ~20% vs. compra individual · Precio estimado sujeto a negociación</p>
+
+      <div class="pricing-grid">
+        <!-- B1 -->
+        <div class="price-card reveal">
+          <div class="saving-tag">~ Ahorras $1,800</div>
+          <div class="price-name">— NODE ARRANCA</div>
+          <div class="price-desc">Tu web + cotizaciones profesionales en 10 días. El kit de arranque ideal para el Perfil A.</div>
+          <div class="price-amount">$10,300 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>8–10 días hábiles</div>
+          <hr class="price-divider">
+          <div class="bundle-includes">
+            <div class="bi-item"><span class="bi-dot"></span> — NODE Web Básica ($5,700)</div>
+            <div class="bi-item"><span class="bi-dot"></span> — NODE Cotizador ($6,400)</div>
+          </div>
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Diseño coordinado de marca</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Watermark NODE → viral loop orgánico</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20Bundle%20B1%20ARRANCA" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero →</a>
+        </div>
+
+        <!-- B2 -->
+        <div class="price-card highlighted reveal reveal-d1" style="position:relative">
+          <div class="price-badge">⭐ Más popular</div>
+          <div class="saving-tag">~ Ahorras $5,800</div>
+          <div class="price-name">— NODE VENDE MÁS</div>
+          <div class="price-desc">Web premium + cotizador + CFDI 4.0 en 2 semanas. Sin competidor directo en México a este precio.</div>
+          <div class="price-amount">$17,200 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>12–15 días hábiles</div>
+          <hr class="price-divider">
+          <div class="bundle-includes">
+            <div class="bi-item"><span class="bi-dot"></span>— NODE Web Premium ($9,100)</div>
+            <div class="bi-item"><span class="bi-dot"></span>— NODE Cotizador ($6,400)</div>
+            <div class="bi-item"><span class="bi-dot"></span>— NODE Facturador ($7,500)</div>
+          </div>
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Score más alto del catálogo: 22 puntos</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Para profesionistas que ya facturan o deben facturar</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20Bundle%20B2%20VENDE%20MÁS" class="btn-card-main btn-cm-filled" target="_blank" rel="noopener">Quiero  →</a>
+        </div>
+
+        <!-- B3 -->
+        <div class="price-card reveal reveal-d2">
+          <div class="saving-tag">~ Ahorras $5,800</div>
+          <div class="price-name">— NODE COMERCIO</div>
+          <div class="price-desc">Presencia digital + catálogo en línea + control de caja. Para tiendas y comercios con local.</div>
+          <div class="price-amount">$21,800 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>12–16 días hábiles</div>
+          <hr class="price-divider">
+          <div class="bundle-includes">
+            <div class="bi-item"><span class="bi-dot"></span>— NODE Web Premium ($9,100)</div>
+            <div class="bi-item"><span class="bi-dot"></span>— NODE Catálogo ($7,500)</div>
+            <div class="bi-item"><span class="bi-dot"></span>— NODE POS ($11,000)</div>
+          </div>
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Ideal para boutique, tienda de ropa, floristería</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20Bundle%20B3%20COMERCIO" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero  →</a>
+        </div>
+
+        <!-- B4 -->
+        <div class="price-card reveal">
+          <div class="saving-tag">~ Ahorras $7,600</div>
+          <div class="price-name">— NODE PROFESIONAL</div>
+          <div class="price-desc">El stack completo de ventas B2B. Para empresa de servicios con equipo de ventas activo.</div>
+          <div class="price-amount">$25,200 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>15–18 días hábiles</div>
+          <hr class="price-divider">
+          <div class="bundle-includes">
+            <div class="bi-item"><span class="bi-dot"></span>— NODE Web Premium ($9,100)</div>
+            <div class="bi-item"><span class="bi-dot"></span>— NODE Cotizador ($6,400)</div>
+            <div class="bi-item"><span class="bi-dot"></span>— NODE Facturador ($7,500)</div>
+            <div class="bi-item"><span class="bi-dot"></span>— NODE CRM ($9,800)</div>
+          </div>
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Despacho jurídico, contabilidad, agencia, construcción</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20Bundle%20B4%20PROFESIONAL" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero  →</a>
+        </div>
+
+        <!-- B5 -->
+        <div class="price-card reveal reveal-d1">
+          <div class="saving-tag">~ Ahorras $7,000</div>
+          <div class="price-name">— NODE IA BUSINESS</div>
+          <div class="price-desc">Tu negocio atendiendo prospectos automáticamente las 24h sin personal extra.</div>
+          <div class="price-amount">$17,200 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>12–15 días hábiles</div>
+          <hr class="price-divider">
+          <div class="bundle-includes">
+            <div class="bi-item"><span class="bi-dot"></span>— NODE Web Básica ($5,700)</div>
+            <div class="bi-item"><span class="bi-dot"></span>— Asistente IA ($9,800)</div>
+            <div class="bi-item"><span class="bi-dot"></span>— Automatiza ($8,700)</div>
+          </div>
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Academia de idiomas, clínica, consultorio, agencia viajes</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20Bundle%20B5%20IA%20BUSINESS" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero  →</a>
+        </div>
+
+        <!-- B6 -->
+        <div class="price-card reveal reveal-d2">
+          <div class="saving-tag">~ Ahorras $8,700</div>
+          <div class="price-name">— NODE VENTAS INTELIGENTES</div>
+          <div class="price-desc">Infraestructura completa para equipo de ventas B2B que opera a nivel profesional.</div>
+          <div class="price-amount">$33,300 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>18–22 días hábiles</div>
+          <hr class="price-divider">
+          <div class="bundle-includes">
+            <div class="bi-item"><span class="bi-dot"></span>— Web Premium ·  — Cotizador</div>
+            <div class="bi-item"><span class="bi-dot"></span>— Portal KAM ($16,700)</div>
+            <div class="bi-item"><span class="bi-dot"></span>— CRM ($9,800)</div>
+          </div>
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Distribuidor, mayorista, manufactura con fuerza de ventas</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20Bundle%20B6%20VENTAS%20INTELIGENTES" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Quiero  →</a>
+        </div>
+
+        <!-- B7 -->
+        <div class="price-card highlighted reveal">
+          <div class="price-badge">Digital 360</div>
+          <div class="saving-tag">~ Ahorras $11,000</div>
+          <div class="price-name">— NODE DIGITAL 360</div>
+          <div class="price-desc">Presencia, captación automática y visibilidad de métricas. El paquete de digitalización total.</div>
+          <div class="price-amount">$26,400 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>16–20 días hábiles</div>
+          <hr class="price-divider">
+          <div class="bundle-includes">
+            <div class="bi-item"><span class="bi-dot"></span>— Web Premium ·  — IA</div>
+            <div class="bi-item"><span class="bi-dot"></span>P— Automatiza ·  — Analytics</div>
+          </div>
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Startup nueva o empresa 100% digital</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20Bundle%20B7%20DIGITAL%20360" class="btn-card-main btn-cm-filled" target="_blank" rel="noopener">Quiero  →</a>
+        </div>
+
+        <!-- B8 -->
+        <div class="price-card reveal reveal-d1" style="border:2px solid var(--border-accent)">
+          <div class="price-badge" style="background:var(--midnight);color:#fff">Enterprise</div>
+          <div class="price-name"> — NODE ENTERPRISE</div>
+          <div class="price-desc">El ecosistema tecnológico completo para empresas de 10+ empleados o múltiples áreas.</div>
+          <div class="price-amount">Desde $43,700 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>3–6 semanas según alcance</div>
+          <hr class="price-divider">
+          <div class="bundle-includes">
+            <div class="bi-item"><span class="bi-dot"></span>— Obligatorios base</div>
+            <div class="bi-item"><span class="bi-dot"></span>— Gobernanza y métricas</div>
+            <div class="bi-item"><span class="bi-dot"></span>+ módulos adicionales según diagnóstico</div>
+          </div>
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Solo por diagnóstico previo · empresas medianas</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20quiero%20info%20de%20Bundle%20B8%20ENTERPRISE" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Solicitar diagnóstico →</a>
+        </div>
+      </div>
+    </div><!-- /tab-bun -->
+
+    <!-- ════ TAB: RECURRENTES ════ -->
+    <div class="tab-panel" id="tab-rec">
+      <div class="cat-section-title"><span>Planes de mantenimiento mensual</span><hr class="cat-section-line"></div>
+      <p style="color:var(--text-tertiary);font-size:.875rem;text-align:center;margin-bottom:2rem">Sin contratos anuales. Sin letra chica. Cancela cuando quieras.</p>
+
+      <div class="pricing-grid" style="max-width:900px;margin:0 auto">
+        <!-- R1 -->
+        <div class="price-card reveal">
+          <div class="price-name"> — Mantenimiento Básico</div>
+          <div class="price-desc">Para quien ya tiene su producto listo y quiere mantenerlo al día sin preocuparse.</div>
+          <div class="price-amount">$1,400 <sup>MXN/mes</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Activación inmediata</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Actualizaciones de contenido (2 cambios/mes)</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Monitoreo de uptime + seguridad del servidor</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Soporte WhatsApp en horario hábil</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20Mantenimiento%20R1" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Me interesa →</a>
+        </div>
+
+        <!-- R2 -->
+        <div class="price-card highlighted reveal reveal-d1">
+          <div class="price-badge">Recomendado</div>
+          <div class="price-name">— Mantenimiento Pro</div>
+          <div class="price-desc">Soporte completo, mejoras funcionales mensuales y monitoreo 24/7.</div>
+          <div class="price-amount">$2,600 <sup>MXN/mes</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Activación inmediata</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Todo lo del </div>
+            <div class="pf-row"><span class="pf-check">✓</span>Actualizaciones funcionales ilimitadas</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Backups semanales + reporte mensual analytics</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Soporte prioritario el mismo día hábil</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20Mantenimiento%20R2" class="btn-card-main btn-cm-filled" target="_blank" rel="noopener">Me interesa →</a>
+        </div>
+
+        <!-- R3 -->
+        <div class="price-card reveal reveal-d2">
+          <div class="price-name">— Acompañamiento Express</div>
+          <div class="price-desc">4 sesiones de estrategia digital o capacitación en uso del sistema.</div>
+          <div class="price-amount">$3,500 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Paquete de 4 sesiones · 1h c/u</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>4 videollamadas de 1h con el equipo NODE</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Estrategia digital o capacitación en el sistema</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Grabación de cada sesión incluida</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20Acompañamiento%20R3" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Me interesa →</a>
+        </div>
+
+        <!-- R4 -->
+        <div class="price-card reveal">
+          <div class="price-name">— Actualización CFDI</div>
+          <div class="price-desc">Mantén tu facturador actualizado cuando el SAT cambia versión o requisitos.</div>
+          <div class="price-amount">$2,100 <sup>MXN</sup></div>
+          <div class="price-delivery"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Por cambio normativo mayor SAT</div>
+          <hr class="price-divider">
+          <div class="price-features">
+            <div class="pf-row"><span class="pf-check">✓</span>Actualización cuando el SAT cambia CFDI</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Prueba en sandbox + certificación antes de producción</div>
+            <div class="pf-row"><span class="pf-check">✓</span>Documentación del cambio incluida</div>
+          </div>
+          <a href="https://wa.me/5212221234567?text=Hola%2C%20me%20interesa%20Actualización%20CFDI%20R4" class="btn-card-main btn-cm-outline" target="_blank" rel="noopener">Me interesa →</a>
+        </div>
+      </div>
+    </div><!-- /tab-rec -->
+
+<!-- ─── VIDEO GRÁFICAS / EXPERIENCIA ─── -->
+<section id="showcase-video">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label teal">Experiencia visual</div>
+      <h2 class="h2">Visualiza tus gráficas y módulos en movimiento</h2>
+      <p>Mantenemos tus metricas de manera eficiente y con buenos resultados.</p>
+    </div>
+    <div class="showcase-shell reveal reveal-d1">
+      <div class="showcase-video">
+        <video autoplay muted loop playsinline preload="metadata" class="showcase-video__media">
+          <source src="assets/section-video.mp4" type="video/mp4">
+        </video>
+        <div class="showcase-video__overlay"></div>
+        <div class="showcase-video__badge">Experiencia NODE en movimiento</div>
+        <div class="showcase-video__content">
+          <div class="showcase-video__card">
+            <h3>Gráficas, métricas y operación en una sola vista</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIOS ─── -->
+<section id="testimonios">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label teal">Lo que dicen nuestros clientes</div>
+      <h2 class="h2">Resultados reales, no promesas</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"En 8 días tenía mi sitio web y mi cotizador. Antes tardaba 20 minutos mandando capturas por WhatsApp. Ahora envío el PDF en 2 clics y ya cerré 3 contratos nuevos."</p>
+        <div class="testi-author">
+          <div class="testi-av">MG</div>
+          <div>
+            <div class="testi-name">Marcos García</div>
+            <div class="testi-role">Diseñador de interiores · CDMX</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-d1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Lo que más me gustó fue el proceso. Antes de que empezaran ya tenía contrato firmado y todo explicado. Con freelancers nunca supe qué iba a pasar. Aquí sí."</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#0D9488,#065F46)">LP</div>
+          <div>
+            <div class="testi-name">Laura Peña</div>
+            <div class="testi-role">Coach nutricional · Guadalajara</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-d2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"El facturador fue un cambio de vida. Antes le pagaba a mi contador $100 por cada factura. Ahora lo hago yo en 30 segundos desde el celular. Mi inversión la recuperé en el primer mes."</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#6366F1,#4338CA)">RC</div>
+          <div>
+            <div class="testi-name">Roberto Castro</div>
+            <div class="testi-role">Taller mecánico · Monterrey</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── FAQ — indigo-50 ─── -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Preguntas frecuentes</div>
+      <h2 class="h2">Todo lo que necesitas saber</h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item reveal">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          ¿Qué necesito darles para que empiecen?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-body"><div class="faq-body-inner">Logo en PNG o SVG, colores de marca (o una referencia que te guste), textos de tu negocio, mínimo 5 fotos y tu número de WhatsApp. Te enviamos el brief completo al día siguiente del diagnóstico. La mayoría de clientes lo llena en menos de 30 minutos.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          ¿Cómo funciona el esquema de pago?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-body"><div class="faq-body-inner">50% al firmar el contrato, 50% al momento de la entrega. Transferencia SPEI o tarjeta. No iniciamos ningún proyecto sin contrato firmado primero. Sin excepciones.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          ¿Qué pasa si el resultado no me satisface?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-body"><div class="faq-body-inner">Tienes 7 días de ajustes sin costo después de la entrega. Si el resultado no cumple con lo acordado, lo corregimos sin costo adicional. El proceso documentado existe exactamente para evitar sorpresas.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          ¿Necesito tener dominio propio?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-body"><div class="faq-body-inner">No es obligatorio al inicio. Publicamos en un subdominio nuestro mientras consigues el tuyo. El dominio del primer año es nuestro regalo para ti — si firmas esta semana, es gratis.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          ¿El facturador funciona con cualquier Régimen Fiscal?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-body"><div class="faq-body-inner">Sí. Compatible con RESICO (625), Persona Moral (601), Persona Física con actividad empresarial (612) o el régimen que necesites.Solo necesitamos tu RFC, régimen y CSD del SAT para configurarlo.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          ¿Puedo actualizar el contenido yo mismo después?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-body"><div class="faq-body-inner">Sí. En la sesión de entrega te enseñamos cómo actualizar textos e imágenes básicos. Para cambios más complejos puedes contratar nuestro plan de Mantenimiento Básico desde $1,200/mes.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA FINAL — gradient surface + decorative rings ─── -->
+<section id="cta-final">
+  <div class="cta-ring cta-ring-1"></div>
+  <div class="cta-ring cta-ring-2"></div>
+  <div class="container cta-inner-content">
+    <div class="overline reveal">Empieza hoy</div>
+    <h2 class="display reveal reveal-d1">
+      ¿Listo para dar<br>
+      <span class="gradient-text">el siguiente paso?</span>
+    </h2>
+    <p class="reveal reveal-d2">
+      20 minutos de diagnóstico gratuito. Sin compromiso. Si al final no encajamos, te vamos con gusto. Si encajamos, en 14 días tienes tu negocio listo para crecer.
+    </p>
+    <div class="cta-actions reveal reveal-d3">
+      <a href="https://wa.me/5212221234567?text=Hola%2C%20quiero%20agendar%20mi%20diagnóstico%20gratuito" class="btn-primary" style="font-size:1rem;padding:.875rem 2rem" target="_blank" rel="noopener">
+        Agenda tu diagnostico
+      </a>
+      <a href="#productos" class="btn-secondary" style="font-size:1rem;padding:.875rem 1.875rem">
+        Ver todos los precios
+      </a>
+    </div>
+    <div class="cta-note reveal reveal-d4">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Sin costo. Sin presión. 100% enfocado en entender tu negocio.
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER — NODE MEDIANOCHE (único dark) ─── -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo-wrap" aria-label="NODE">
+          <img class="nav-logo-symbol logo-spin" src="image_no_bg.png" alt="NODE">
+          <img class="nav-logo-symbol" src="node_no_bg.png" alt="NODE">
+          <span class="nav-wordmark">NODE</span>
+        </a>
+        <p class="footer-tagline">Sitio oficial de NODE. Soluciones tecnológicas, automatización y operación digital para negocios en México.</p>
+      </div>
+      <div>
+        <div class="footer-col-ttl">Productos</div>
+        <ul class="footer-links">
+          <li><a href="#productos">— Web Básica & Premium</a></li>
+          <li><a href="#productos">— Cotizador Digital</a></li>
+          <li><a href="#productos">— Facturador CFDI</a></li>
+          <li><a href="#productos">— Punto de Venta</a></li>
+          <li><a href="#productos">— Asistente IA</a></li>
+          <li><a href="#productos">— Dashboard Ejecutivo</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-ttl">Empresa</div>
+        <ul class="footer-links">
+          <li><a href="#proceso">Cómo funciona</a></li>
+          <li><a href="#showcase-video">Visual</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-ttl">Contacto</div>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/5212221234567" target="_blank" rel="noopener">WhatsApp Business</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#046c6b6865446a6b60612a697c"><span class="__cf_email__" data-cfemail="1f7770737e5f71707b7a317267">[email&#160;protected]</span></a></li>
+          <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 NODE Soluciones Tecnológicas · México</span>
+      <div class="footer-made">
+        <div class="electric-dot"></div>
+        Hecho con proceso en México
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- ─── NOD — CHATBOT IA DE NODE v2.0 ─── -->
+<div class="nod-window" id="nodWindow" role="dialog" aria-label="NOD — Asistente IA de NODE" aria-modal="true">
+  <div class="nod-header">
+    <div class="nod-avatar">N</div>
+    <div class="nod-header-info">
+      <div class="nod-header-name">NOD — Asistente NODE</div>
+      <div class="nod-header-status">
+        <span class="nod-status-dot"></span>
+        En línea ahora &middot; Responde al instante
+      </div>
+    </div>
+    <button class="nod-close" onclick="nodToggle(false)" aria-label="Cerrar chat">&#x00D7;</button>
+  </div>
+  <div class="nod-messages" id="nodMessages"></div>
+  <div class="nod-input-area">
+    <textarea class="nod-input" id="nodInput" placeholder="Escribe tu pregunta..." rows="1"
+      onkeydown="nodKeydown(event)" oninput="nodAutoResize(this)" aria-label="Mensaje para NOD"></textarea>
+    <button class="nod-send" id="nodSend" onclick="nodSend()" aria-label="Enviar mensaje">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+  <div class="nod-escalate">
+    <a href="https://wa.me/5212221234567?text=Hola%2C%20vengo%20del%20sitio%20de%20NODE%20y%20quiero%20hablar%20con%20alguien" target="_blank" rel="noopener">
+      Prefiero hablar con una persona &#x2192;
+    </a>
+  </div>
+</div>
+<div class="nod-fab">
+  <div class="nod-tooltip">&#x1F44B; &#xBF;En qu&#xE9; te puedo ayudar?</div>
+  <button class="nod-trigger" type="button" onclick="nodToggle()" id="nodTrigger" aria-label="Abrir asistente NOD">
+    <span class="nod-notif" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      <path d="M8 10h8"/><path d="M8 14h5"/>
+    </svg>
+  </button>
+</div>
+
+<!-- ─── WHATSAPP FLOAT ─── -->
+<a href="https://wa.me/5212221234567?text=Hola%2C%20quiero%20información%20sobre%20NODE" class="wa-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <div class="wa-tip">¿Hablamos? Respondo hoy</div>
+  <div class="wa-btn">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+</a>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── NAVBAR SCROLL ──
+const nb = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nb.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ── MOBILE MENU ──
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMenu()  { document.getElementById('mobileMenu').classList.remove('open'); }
+
+// ── CHATBOT TOGGLE — legacy alias handled by NOD ──
+
+// ── SCROLL REVEAL (con fallback garantizado) ──
+function revealAll() {
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
+}
+
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  // Fallback: after 1.2s fuerza todo visible por si el observer no disparó
+  setTimeout(revealAll, 1200);
+} else {
+  // Navegador sin soporte: mostrar todo de inmediato
+  revealAll();
+}
+
+// ── TABS ──
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('tab-' + id);
+  if (panel) panel.classList.add('active');
+  btn.classList.add('active');
+  if (panel) {
+    panel.querySelectorAll('.reveal').forEach(el => {
+      el.classList.remove('visible');
+      setTimeout(() => el.classList.add('visible'), 80);
+    });
+  }
+}
+
+// ── FAQ ACCORDION ──
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+
+// ══════════════════════════════════════════════════════════
+// NOD — CHATBOT IA DE NODE v2.0 (Client-side, sin CORS)
+// Base de conocimiento completa + escalada a WhatsApp/Calendly
+// ══════════════════════════════════════════════════════════
+
+var NOD_WA  = '5212221234567';
+var NOD_CAL = 'https://calendly.com/node-mx/diagnostico';
+
+// ── STATE ──
+var nodHistory       = [];
+var nodIsOpen        = false;
+var nodIsTyping      = false;
+var nodAutoTriggered = false;
+var nodInputEl, nodSendEl, nodMessagesEl;
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', function() {
+  nodInputEl    = document.getElementById('nodInput');
+  nodSendEl     = document.getElementById('nodSend');
+  nodMessagesEl = document.getElementById('nodMessages');
+  if (!nodInputEl || !nodSendEl || !nodMessagesEl) return;
+  setTimeout(function() { if (!nodAutoTriggered) nodAutoTrigger(); }, 8000);
+  window.addEventListener('scroll', nodScrollTrigger, { passive: true });
+});
+
+function nodScrollTrigger() {
+  var pct = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
+  if (pct >= 0.60 && !nodAutoTriggered) nodAutoTrigger();
+}
+
+function nodAutoTrigger() {
+  nodAutoTriggered = true;
+  window.removeEventListener('scroll', nodScrollTrigger);
+  var t = document.getElementById('nodTrigger');
+  if (!t) return;
+  t.style.transition = 'transform .35s cubic-bezier(.34,1.56,.64,1)';
+  t.style.transform  = 'scale(1.18)';
+  setTimeout(function() { t.style.transform = 'scale(1)'; }, 380);
+}
+
+// ── TOGGLE ──
+function nodToggle(force) {
+  var win = document.getElementById('nodWindow');
+  if (!win) return;
+  nodIsOpen = (typeof force === 'boolean') ? force : !nodIsOpen;
+  win.classList.toggle('open', nodIsOpen);
+  if (nodIsOpen && nodHistory.length === 0) {
+    nodGreet();
+    setTimeout(function() { if (nodInputEl) nodInputEl.focus(); }, 360);
+  }
+  if (!nodIsOpen && nodInputEl) nodInputEl.blur();
+}
+
+// Legacy alias — no rompe nada del HTML previo
+function toggleChatbot(force) { nodToggle(force); }
+
+// ── GREETING ──
+function nodGreet() {
+  nodBotMsg('👋 ¡Hola! Soy NOD, el asistente de NODE Soluciones Tecnológicas.', []);
+  setTimeout(function() {
+    nodBotMsg('¿Cómo puedo ayudarte hoy?', [
+      '📦 Ver productos y precios',
+      '📞 Agendar diagnóstico gratis',
+      '❓ Tengo una pregunta'
+    ]);
+  }, 900);
+}
+
+// ── SEND ──
+function nodSend() {
+  if (!nodInputEl || nodIsTyping) return;
+  var text = (nodInputEl.value || '').trim();
+  if (!text) return;
+  nodInputEl.value = '';
+  nodAutoResize(nodInputEl);
+  nodUserMsg(text);
+  nodHistory.push(text);
+  if (nodHistory.length > 20) nodHistory = nodHistory.slice(-20);
+  nodSetTyping(true);
+  var delay = 620 + Math.floor(Math.random() * 380);
+  setTimeout(function() {
+    nodSetTyping(false);
+    var resp = nodRespond(text);
+    nodBotMsg(resp.msg, resp.opts || []);
+  }, delay);
+}
+
+// ── RESPONSE ENGINE (client-side NLP) ──
+function nodRespond(text) {
+  var t = text.toLowerCase()
+              .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // strip accents
+              .trim();
+
+  // ── SALUDOS ──
+  if (/^(hola|buenos dias|buenas|hi|hey|saludos|buen dia|buenas tardes|buenas noches|ola)/.test(t)) {
+    return {
+      msg: '¡Hola! 👋 Qué gusto tenerte por aquí. ¿En qué te puedo ayudar hoy?',
+      opts: ['📦 Ver productos y precios', 'Agendar diagnóstico gratis', '❓ Tengo una pregunta']
+    };
+  }
+
+  // ── VER PRODUCTOS / PRECIOS GENERALES ──
+  if (has(t, ['productos','precios','catalogo','soluciones','que ofrecen','que hacen','que venden','que incluye','cuanto cuestan','cuanto vale','cuanto cobran','servicios','oferta'])) {
+    return {
+      msg: 'Catálogo NODE v2.0 — 15 productos:\n\n🌐  Web Básica — $5,700 (5-7d)\n⚡  Web Premium — $9,100 (8-12d)\n📋  Cotizador — $6,400 (6-8d)\n🧾  Facturador CFDI — $7,500\n🛒  POS — $11,000\n👥 P6 CRM — $9,800\n🤖  Asistente IA — $9,800\n📊  Dashboard — $14,400\n\nBundles  con hasta $11,000 de ahorro. ¿Cuál necesitas?',
+      opts: ['Ver bundles', '¿Cuánto tarda la entrega?', 'Agendar diagnóstico gratis']
+    };
+  }
+
+  // ── LANDING PAGE ──
+  if (has(t, ['landing','pagina web','página web','sitio web','web','pagina','página','presencia digital','presencia en internet'])) {
+    if (has(t, ['pro','avanzada','completa','premium','profesional'])) {
+      return {
+        msg: '📄 Landing Page Pro  — $8,000 · 7-10 días\n\nIncluye:\n✅ Todo lo de la Básica\n✅ Galería con lightbox\n✅ Sección de testimonios\n✅ FAQ interactivo\n✅ SEO básico (meta tags + Schema.org)\n✅ WhatsApp flotante personalizado\n\nIdeal si ya tienes clientes y quieres proyectar más autoridad.',
+        opts: ['¿Cómo empezamos?', 'Ver bundles', 'Agendar diagnóstico gratis']
+      };
+    }
+    return {
+      msg: 'Tenemos dos tipos de Landing Page:\n\n🌐  Básica — $4,500 · 5-7 días\nHero + Servicios + Contacto + WhatsApp flotante\n\n⚡ P2 Pro — $8,000 · 7-10 días\nTodo lo anterior + Galería + Testimonios + FAQ + SEO\n\n¿Cuál describe mejor lo que necesitas?',
+      opts: ['Quiero  Básica', 'Quiero  Pro', 'Agendar diagnóstico gratis']
+    };
+  }
+
+  // ── COTIZADOR ──
+  if (has(t, ['cotizador','cotizar','cotizacion','cotización','presupuesto','pdf','generar pdf','documento','propuesta'])) {
+    return {
+      msg: '📋 Cotizador Digital Pro — $5,500 · 5-8 días\n\n✅ Genera PDFs profesionales con tu logo\n✅ Calcula subtotal + IVA + descuento automático\n✅ Envío directo por WhatsApp o email\n✅ Historial de cotizaciones\n✅ Folio automático\n\nIdeal si hoy cotizas por WhatsApp y se te ve poco profesional.',
+      opts: ['¿Cómo empezamos?', 'Ver Bundle con Landing', 'Agendar diagnóstico gratis']
+    };
+  }
+
+  // ── FACTURADOR / CFDI / SAT / RESICO ──
+  if (has(t, ['cfdi','factura','facturar','facturador','sat','resico','regimen','régimen','timbrar','timbre','xml','pac','sello digital','csd','contribuyente'])) {
+    if (has(t, ['csd','certificado de sello','sello digital'])) {
+      return {
+        msg: 'El CSD (Certificado de Sello Digital) es lo que emite el SAT para timbrar facturas.\n\nSon 2 archivos: .cer y .key, más una contraseña. Si no lo tienes, te guiamos cómo generarlo en el portal del SAT — es gratis y tarda menos de 1 hora.',
+        opts: ['¿Cuánto cuesta el facturador?', 'Agendar diagnóstico gratis']
+      };
+    }
+    if (has(t, ['resico','625'])) {
+      return {
+        msg: 'Sí, P4 es 100% compatible con RESICO (Régimen Simplificado de Confianza, clave 625).\n\nMuchos freelancers y emprendedores tributan en RESICO y nuestro facturador lo maneja sin problema. Solo necesitamos tu RFC, tu CSD y configuramos todo.',
+        opts: ['¿Cuánto cuesta?', 'Agendar diagnóstico gratis', 'Tengo una duda del SAT']
+      };
+    }
+    return {
+      msg: '🧾 Facturador CFDI Básico (P4) — $6,500 · 7-15 días\n\n✅ CFDI 4.0 vigente (versión actual del SAT)\n✅ Compatible: RESICO (625), PM (601), PF empresarial (612)\n✅ PAC autorizado — timbrado real\n✅ Descarga XML y PDF\n✅ Envío automático al cliente por email\n\nNecesitamos tu RFC, régimen fiscal y CSD (.cer + .key).',
+      opts: ['¿Qué es el CSD?', 'Agendar diagnóstico gratis', 'Ver Bundle PRO']
+    };
+  }
+
+  // ── POS ──
+  if (has(t, ['pos','punto de venta','caja','vender','ventas','inventario','ticket','cobrar','cobro','local','tienda','restaurante','negocio fisico','negocio físico'])) {
+    return {
+      msg: '🛒 Punto de Venta POS (P5) — $9,500 · 10-14 días\n\n✅ Login con roles: Admin y Cajero\n✅ Registro de ventas en segundos\n✅ Control de inventario + alertas de stock\n✅ Ticket digital (PDF o WhatsApp)\n✅ Reporte del día: ventas, productos top, efectivo vs tarjeta\n\nIdeal para tiendas, restaurantes o cualquier negocio con local.',
+      opts: ['¿Cómo empezamos?', 'Ver Bundle Negocio', 'Agendar diagnóstico gratis']
+    };
+  }
+
+  // ── CRM ──
+  if (has(t, ['crm','clientes','seguimiento','pipeline','leads','contactos','oportunidades','ventas','prospectos'])) {
+    return {
+      msg: '👥 Mini-CRM (P6) — $12,500 · 10-14 días\n\nTe permite llevar el control de todos tus prospectos y clientes:\n\n✅ Pipeline visual: Nuevo → Contactado → Demo → Propuesta → Cerrado\n✅ Historial de interacciones (llamadas, WhatsApp, email)\n✅ Fechas de seguimiento con recordatorio\n✅ Dashboard de conversión',
+      opts: ['¿Cómo empezamos?', 'Agendar diagnóstico gratis', 'Ver precios']
+    };
+  }
+
+  // ── BUNDLES ──
+  if (has(t, ['bundle','paquete','bundle','combo','starter','negocio','total'])) {
+    if (has(t, ['starter'])) {
+      return {
+        msg: '🥉 Bundle  STARTER — $8,500 · 8-10 días\n(ahorras $1,500)\n\n✅ Landing Page Básica \n✅ Cotizador Digital \n\nIdeal si hoy cotizas por WhatsApp y no tienes página web. Con este bundle arrancas profesional desde el día 1.',
+        opts: ['¿Cómo empezamos?', 'Agendar diagnóstico gratis']
+      };
+    }
+    if (has(t, ['pro'])) {
+      return {
+        msg: '🥈 Bundle  PRO — $14,500 · 10-15 días\n(ahorras $5,000)\n\n✅ Landing Page Pro \n✅ Cotizador Digital \n✅ Facturador CFDI \n\nEl bundle más popular para quien ya factura o necesita empezar.',
+        opts: ['¿Cómo empezamos?', 'Agendar diagnóstico gratis']
+      };
+    }
+    if (has(t, ['negocio'])) {
+      return {
+        msg: '🥈 Bundle  NEGOCIO — $15,500 · 10-14 días\n(ahorras $1,500)\n\n✅ Landing Page Pro \n✅ Punto de Venta POS \n\nIdeal para tiendas o restaurantes que necesitan presencia web + control de ventas.',
+        opts: ['¿Cómo empezamos?', 'Agendar diagnóstico gratis']
+      };
+    }
+    if (has(t, ['total'])) {
+      return {
+        msg: '🥇 Bundle  TOTAL — $19,500\n(ahorras $7,100)\n\n✅ Landing Page Pro \n✅ Cotizador Digital \n✅ Facturador CFDI \n✅ 3 meses de Mantenimiento Básico incluidos\n\nTodo lo que necesita un negocio profesional desde el día 1.',
+        opts: ['¿Cómo empezamos?', 'Agendar diagnóstico gratis']
+      };
+    }
+    return {
+      msg: 'Los bundles NODE combinan productos con más ahorro:\n\n🥉  STARTER  — $8,500 · ahorra $1,500\n🥈  PRO  — $14,500 · ahorra $5,000\n🥈  NEGOCIO  — $15,500 · ahorra $1,500\n🥇  TOTAL — $19,500 · ahorra $7,100\n\n¿Cuál se ajusta mejor a tu negocio?',
+      opts: ['Quiero  STARTER', 'Quiero  PRO', 'Quiero  TOTAL']
+    };
+  }
+
+  // ── MANTENIMIENTO ──
+  if (has(t, ['mantenimiento','mensual','actualizacion','actualización','soporte','mes','plan','cambios','recurrente'])) {
+    return {
+      msg: 'Planes de mantenimiento NODE (sin contratos anuales):\n\n🔵  Básico — $1,200/mes\n2 cambios/mes + soporte WhatsApp + uptime\n\n🟣  Pro — $2,200/mes\nCambios ilimitados + backups + analytics mensual\n\nCancelas cuando quieras. Sin letra chica.',
+      opts: ['Quiero ', 'Quiero ', 'Agendar diagnóstico gratis']
+    };
+  }
+
+  // ── AGENDAR / DIAGNÓSTICO ──
+  if (has(t, ['agendar','diagnostico','diagnóstico','llamada','reunion','reunión','consulta','hablar','cita','calendario','disponibilidad','cuando podemos','cuándo podemos'])) {
+    setTimeout(function() {
+      window.open(NOD_CAL, '_blank');
+    }, 400);
+    return {
+      msg: '¡Perfecto! 📅 Estoy abriendo el calendario del equipo NODE.\n\nEl diagnóstico es gratis, dura 20 min y al final sabes exactamente qué necesitas y cuánto cuesta. Sin compromiso.',
+      opts: ['💬 Prefiero WhatsApp']
+    };
+  }
+
+  // ── WHATSAPP / HUMANO ──
+  if (has(t, ['whatsapp','persona','humano','asesor','vendedor','hablar con alguien','equipo','directo'])) {
+    var msg = encodeURIComponent('Hola, vengo del sitio de NODE y quiero hablar con alguien del equipo');
+    setTimeout(function() {
+      window.open('https://wa.me/' + NOD_WA + '?text=' + msg, '_blank');
+    }, 300);
+    return {
+      msg: '¡Claro! Abriendo WhatsApp del equipo NODE. 👋\nEl CEO te responde en horario hábil (normalmente en menos de 30 min).',
+      opts: []
+    };
+  }
+
+  // ── CÓMO EMPEZAMOS / PROCESO ──
+  if (has(t, ['empezar','empezamos','inicio','iniciar','contratar','quiero contratar','como funciona','cómo funciona','proceso','pasos','como empiezo','cómo empiezo'])) {
+    return {
+      msg: 'El proceso NODE son 5 pasos simples:\n\n1️⃣ Diagnóstico gratis de 20 min\n2️⃣ Propuesta enviada ese mismo día\n3️⃣ Contrato firmado digitalmente\n4️⃣ Anticipo del 50% → ¡arrancamos!\n5️⃣ Entrega en 7-14 días + 7 días de ajustes gratis\n\n¿Cuándo tienes 20 minutos?',
+      opts: ['📅 Agendar diagnóstico', '💬 Prefiero WhatsApp']
+    };
+  }
+
+  // ── TIEMPOS DE ENTREGA ──
+  if (has(t, ['tarda','tiempo','entrega','plazo','dias','días','rapido','rápido','urgente','cuanto demora','cuánto demora','cuanto tiempo','cuánto tiempo'])) {
+    return {
+      msg: 'Tiempos reales de entrega NODE v2.0:\n\n🌐  Web Básica: 5-7 días\n⚡  Web Premium: 8-12 días\n📋  Cotizador: 6-8 días\n🧾  Facturador: 8-10 días\n🛒  POS: 10-14 días\n👥  CRM: 10-14 días\n🤖  IA: 8-12 días\n📊  Dashboard: 12-16 días\n\nFecha comprometida en contrato. Sin sorpresas.',
+      opts: ['Ver precios', 'Agendar diagnóstico gratis']
+    };
+  }
+
+  // ── GARANTÍAS / CONFIANZA / CONTRATO ──
+  if (has(t, ['garantia','garantía','confianza','contrato','cumplen','seguro','riesgo','que pasa si','qué pasa si','no cumples','problemas','problemas'])) {
+    return {
+      msg: 'NODE trabaja con proceso documentado y garantías reales:\n\n✅ Contrato firmado antes de empezar\n✅ Anticipo 50% + saldo contra entrega\n✅ Fecha comprometida en contrato\n✅ 7 días de ajustes post-entrega sin costo\n✅ Soporte WhatsApp en horario hábil\n✅ El dominio es tuyo — nunca somos los dueños',
+      opts: ['Ver precios', 'Agendar diagnóstico gratis', '💬 Hablar con el equipo']
+    };
+  }
+
+  // ── WIX / SHOPIFY / COMPETIDORES ──
+  if (has(t, ['wix','shopify','squarespace','wordpress','jimdo','tiendanube','godaddy','plataforma','template','plantilla','diy'])) {
+    return {
+      msg: 'Esas plataformas están bien para autoservicio, pero tienen límites importantes:\n\n❌ Sin CFDI / SAT integrado\n❌ Sin cotizador personalizado con tu logo\n❌ Sin soporte real en México\n❌ Requieren tiempo tuyo cada semana\n\nCon NODE tienes todo configurado y funcionando en 7-14 días.',
+      opts: ['Ver precios NODE', 'Agendar diagnóstico gratis']
+    };
+  }
+
+  // ── VS AGENCIA / FREELANCER ──
+  if (has(t, ['agencia','freelancer','diferencia','comparar','mas barato','más barato','alternativa','competencia','otro proveedor'])) {
+    return {
+      msg: 'Así comparamos en el mercado:\n\n🔴 Freelancer: $2,500-$7,000 · 2-8 semanas · sin garantía\n🔴 Agencia: $12,000-$35,000 · 4-12 semanas\n✅ NODE: $4,500-$19,500 · 7-14 días · contrato + 7 días ajustes\n\nLa diferencia real está en el proceso y la garantía documentada.',
+      opts: ['Ver precios', 'Agendar diagnóstico gratis']
+    };
+  }
+
+  // ── PRECIO ESPECÍFICO ──
+  if (has(t, ['cuanto cuesta','cuánto cuesta','precio','costo','tarifa','cobras','cobran','valor'])) {
+    return {
+      msg: 'Precios NODE v2.0 (estimados, MXN, sin IVA):\n\n🌐  Web Básica: $5,700\n⚡  Web Premium: $9,100\n📋  Cotizador: $6,400\n🧾  Facturador: $7,500\n🛒  POS: $11,000\n👥  CRM: $9,800\n🤖  IA: $9,800\n📊  Dashboard: $14,400\n\nBundles  desde $10,300 con hasta $11,000 de ahorro.',
+      opts: ['Ver bundles', 'Agendar diagnóstico gratis', '¿Qué incluye cada uno?']
+    };
+  }
+
+  // ── WHATSAPP INTEGRACIÓN ──
+  if (has(t, ['integracion whatsapp','integración whatsapp','boton whatsapp','botón whatsapp','whatsapp en mi sitio','whatsapp business'])) {
+    return {
+      msg: 'Sí, WhatsApp está integrado en varios productos:\n\n✅  — Botón flotante con tu número y mensaje predefinido\n✅  — Envía cotizaciones directo por WhatsApp\n✅ P4 — Manda facturas al cliente por WhatsApp\n\nEs el canal principal en México y lo aprovechamos bien.',
+      opts: ['Ver precios', 'Agendar diagnóstico gratis']
+    };
+  }
+
+  // ── ACTUALIZAR / EDITAR CONTENIDO ──
+  if (has(t, ['actualizar','editar','cambiar','modificar','yo mismo','contenido','texto','imagen','fotos'])) {
+    return {
+      msg: 'Sí, puedes actualizar tu sitio tú mismo. En la sesión de entrega te enseñamos a editar textos e imágenes básicos en ~30 minutos.\n\nPara cambios más complejos tienes el plan de Mantenimiento desde $1,200/mes — sin contrato anual.',
+      opts: ['Ver planes de mantenimiento', 'Agendar diagnóstico gratis']
+    };
+  }
+
+  // ── GIROS ESPECÍFICOS ──
+  if (has(t, ['fotógrafo','fotografo','diseñador','disenador','coach','consultor','contador','abogado','arquitecto','dentista','doctor','medico','médico','estudio','agencia'])) {
+    return {
+      msg: '¡Perfecto! NODE trabaja con muchos profesionales independientes.\n\nPara tu perfil lo más común es:\n🥉  STARTER ($8,500) — Landing profesional + Cotizador PDF\nO si facturas:\n🥈  PRO ($14,500) — Landing Pro + Cotizador + Facturador CFDI\n\n¿Cuál de los dos se acerca más?',
+      opts: ['Quiero  STARTER', 'Quiero  PRO', 'Agendar diagnóstico gratis']
+    };
+  }
+
+  if (has(t, ['restaurant','restaurante','cafeteria','cafetería','bar','taqueria','taquería','comida','food'])) {
+    return {
+      msg: 'Para restaurantes y negocios de comida lo ideal es:\n\n🥈  NEGOCIO ($15,500)\n✅ Landing Page Pro — menú, galería, redes y Google Maps\n✅ Punto de Venta POS — control de ventas e inventario\n\n¿Quieres que veamos el detalle?',
+      opts: ['Ver Bundle ', 'Agendar diagnóstico gratis', '💬 Hablar con el equipo']
+    };
+  }
+
+  // ── GRACIAS / DESPEDIDA ──
+  if (has(t, ['gracias','thank','ok','entendido','perfecto','listo','de acuerdo','adios','adiós','bye','hasta luego'])) {
+    return {
+      msg: '¡Con gusto! 😊 Recuerda que el diagnóstico es gratis y sin compromiso. Cuando quieras dar el siguiente paso, aquí estoy.',
+      opts: ['Agendar diagnóstico gratis', '💬 Hablar con el equipo']
+    };
+  }
+
+  // ── FALLBACK INTELIGENTE ──
+  return {
+    msg: 'Buena pregunta. Lo que puedo decirte es que NODE se especializa en soluciones digitales para emprendedores y micronegocios mexicanos: webs, cotizadores, facturación CFDI y más — todo en 7-14 días.\n\n¿Quieres que te oriente mejor en un diagnóstico de 20 min? Es gratis y sin compromiso.',
+    opts: ['📦 Ver productos y precios', '📅 Agendar diagnóstico gratis', '💬 Hablar con el equipo']
+  };
+}
+
+// ── HELPER: multi-keyword match ──
+function has(text, keywords) {
+  for (var i = 0; i < keywords.length; i++) {
+    if (text.indexOf(keywords[i]) !== -1) return true;
+  }
+  return false;
+}
+
+// ── ADD BOT MESSAGE ──
+function nodBotMsg(text, opts) {
+  if (!nodMessagesEl) return;
+  opts = opts || [];
+  var bubble    = document.createElement('div');
+  bubble.className = 'nod-bubble bot';
+  var icon      = document.createElement('div');
+  icon.className = 'nod-bubble-icon';
+  icon.textContent = 'N';
+  var container = document.createElement('div');
+  container.style.cssText = 'display:flex;flex-direction:column;gap:.45rem;max-width:280px';
+  var msgEl     = document.createElement('div');
+  msgEl.className = 'nod-msg';
+  // Safe HTML: escape then restore newlines as <br>
+  msgEl.innerHTML = text
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/\n/g, '<br>');
+  container.appendChild(msgEl);
+  if (opts.length > 0) {
+    var qDiv = document.createElement('div');
+    qDiv.className = 'nod-quick';
+    opts.forEach(function(opt) {
+      var btn = document.createElement('button');
+      btn.className = 'nod-qbtn';
+      btn.textContent = opt;
+      btn.addEventListener('click', function() {
+        qDiv.remove();
+        if (nodInputEl) {
+          nodInputEl.value = opt;
+          nodAutoResize(nodInputEl);
+        }
+        nodSend();
+      });
+      qDiv.appendChild(btn);
+    });
+    container.appendChild(qDiv);
+  }
+  bubble.appendChild(icon);
+  bubble.appendChild(container);
+  nodMessagesEl.appendChild(bubble);
+  nodScrollBottom();
+}
+
+// ── ADD USER MESSAGE ──
+function nodUserMsg(text) {
+  if (!nodMessagesEl) return;
+  var bubble = document.createElement('div');
+  bubble.className = 'nod-bubble user';
+  var msgEl  = document.createElement('div');
+  msgEl.className = 'nod-msg';
+  msgEl.textContent = text;
+  bubble.appendChild(msgEl);
+  nodMessagesEl.appendChild(bubble);
+  nodScrollBottom();
+}
+
+// ── TYPING INDICATOR ──
+function nodSetTyping(state) {
+  nodIsTyping = state;
+  if (nodSendEl) nodSendEl.disabled = state;
+  if (state) {
+    var wrap = document.createElement('div');
+    wrap.id  = 'nodTyping';
+    wrap.className = 'nod-bubble bot';
+    var icon = document.createElement('div');
+    icon.className = 'nod-bubble-icon';
+    icon.textContent = 'N';
+    var dots = document.createElement('div');
+    dots.className = 'nod-typing';
+    dots.innerHTML = '<span></span><span></span><span></span>';
+    wrap.appendChild(icon);
+    wrap.appendChild(dots);
+    nodMessagesEl.appendChild(wrap);
+    nodScrollBottom();
+  } else {
+    var el = document.getElementById('nodTyping');
+    if (el) el.remove();
+  }
+}
+
+// ── SCROLL TO BOTTOM ──
+function nodScrollBottom() {
+  if (!nodMessagesEl) return;
+  setTimeout(function() {
+    nodMessagesEl.scrollTop = nodMessagesEl.scrollHeight;
+  }, 50);
+}
+
+// ── TEXTAREA AUTO-RESIZE ──
+function nodAutoResize(el) {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 96) + 'px';
+}
+
+// ── KEYDOWN ──
+function nodKeydown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    nodSend();
+  }
+}
+
+
+// ── ACTIVE NAV LINK ──
+const sections  = document.querySelectorAll('section[id]');
+const navLinks  = document.querySelectorAll('.nav-links a');
+const secObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => secObs.observe(s));
+</script>
+</body>
+</html>
